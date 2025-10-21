@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <h1 class="mb-4">Admin Dashboard</h1>
+    
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-white bg-primary mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Bookings</h5>
+                    <p class="card-text display-4">{{ total_bookings }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-warning mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Pending Bookings</h5>
+                    <p class="card-text display-4">{{ pending_bookings }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-info mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Total Contacts</h5>
+                    <p class="card-text display-4">{{ total_contacts }}</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-white bg-success mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">Subscribers</h5>
+                    <p class="card-text display-4">{{ total_subscribers }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h5>Recent Bookings</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Reference</th>
+                                    <th>User</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for booking in recent_bookings %}
+                                <tr>
+                                    <td>{{ booking.booking_reference }}</td>
+                                    <td>{{ booking.user.name }}</td>
+                                    <td>{{ booking.visit_date.strftime('%d-%m-%Y') }}</td>
+                                    <td class="text-capitalize">{{ booking.ticket_type }}</td>
+                                    <td>₹{{ booking.total_amount }}</td>
+                                    <td>
+                                        <span class="badge bg-{% if booking.status == 'confirmed' %}success{% else %}warning{% endif %}">
+                                            {{ booking.status }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Quick Actions</h5>
+    </div>
+    <div class="card-body">
+        <div class="d-grid gap-2">
+            <a href="{{ url_for('admin.bookings') }}" class="btn btn-primary mb-2">Manage Bookings</a>
+            <a href="{{ url_for('admin.contacts') }}" class="btn btn-info mb-2">View Contacts</a>
+            <a href="{{ url_for('admin.manage_rides') }}" class="btn btn-success mb-2">Manage Rides</a>
+            <a href="{{ url_for('admin.add_ride') }}" class="btn btn-danger">Add New Ride</a>
+            <a href="{{ url_for('admin.manage_food') }}" class="btn btn-warning mb-2">Manage Food</a>
+            <a href="{{ url_for('admin.manage_blog') }}" class="btn btn-secondary mb-2">Manage Blog</a>
+            <a href="{{ url_for('admin.manage_news') }}" class="btn btn-dark mb-2">Manage News</a>
+            <a href="{{ url_for('admin.food_payments') }}" class="btn btn-danger">Accept Food Payment</a>
+        </div>
+    </div>
+</div>
+            
+            <div class="card mt-4">
+                <div class="card-header">
+                    <h5>Unread Messages</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h3 class="text-danger">{{ unread_contacts }}</h3>
+                        <a href="{{ url_for('admin.contacts') }}" class="btn btn-sm btn-outline-danger">View All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

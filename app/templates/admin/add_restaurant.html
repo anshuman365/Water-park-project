@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Add Restaurant - SplashWave Admin{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Add Restaurant</h1>
+        <a href="{{ url_for('admin.manage_food') }}" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back to Restaurants
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Restaurant Information</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="name" class="form-label">Restaurant Name</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="cuisine_type" class="form-label">Cuisine Type</label>
+                                <input type="text" class="form-control" id="cuisine_type" name="cuisine_type" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="price_range" class="form-label">Price Range</label>
+                                <select class="form-select" id="price_range" name="price_range" required>
+                                    <option value="₹">₹ (Budget)</option>
+                                    <option value="₹₹" selected>₹₹ (Moderate)</option>
+                                    <option value="₹₹₹">₹₹₹ (Expensive)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="opening_time" class="form-label">Opening Time</label>
+                                <input type="time" class="form-control" id="opening_time" name="opening_time" value="10:00" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="closing_time" class="form-label">Closing Time</label>
+                                <input type="time" class="form-control" id="closing_time" name="closing_time" value="20:00" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Location in Park</label>
+                            <input type="text" class="form-control" id="location" name="location" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Restaurant Image</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            <div class="form-text">Allowed formats: JPG, PNG, GIF, WEBP. Max size: 2MB</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="accepts_reservations" name="accepts_reservations" checked>
+                                <label class="form-check-label" for="accepts_reservations">Accepts Reservations</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="is_active" name="is_active" checked>
+                                <label class="form-check-label" for="is_active">Active</label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Add Restaurant</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

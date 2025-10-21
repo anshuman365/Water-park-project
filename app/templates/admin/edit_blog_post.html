@@ -1,0 +1,90 @@
+<!-- admin/edit_blog_post.html -->
+{% extends "base.html" %}
+
+{% block title %}Edit Blog Post - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Edit Blog Post</h1>
+        <a href="{{ url_for('admin.manage_blog') }}" class="btn btn-outline-primary">Back to Blog</a>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="mb-3">
+                                    <label for="title" class="form-label">Title</label>
+                                    <input type="text" class="form-control" id="title" name="title" value="{{ post.title }}" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="content" class="form-label">Content</label>
+                                    <textarea class="form-control" id="content" name="content" rows="10" required>{{ post.content }}</textarea>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="excerpt" class="form-label">Excerpt</label>
+                                    <textarea class="form-control" id="excerpt" name="excerpt" rows="3">{{ post.excerpt }}</textarea>
+                                    <div class="form-text">Short summary of the post (optional)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="mb-3">
+                                    <label for="author" class="form-label">Author</label>
+                                    <input type="text" class="form-control" id="author" name="author" value="{{ post.author }}">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="category" class="form-label">Category</label>
+                                    <select class="form-select" id="category" name="category">
+                                        <option value="">Select Category</option>
+                                        <option value="Water Safety" {% if post.category == 'Water Safety' %}selected{% endif %}>Water Safety</option>
+                                        <option value="Park Food" {% if post.category == 'Park Food' %}selected{% endif %}>Park Food</option>
+                                        <option value="Ride Guides" {% if post.category == 'Ride Guides' %}selected{% endif %}>Ride Guides</option>
+                                        <option value="Event Planning" {% if post.category == 'Event Planning' %}selected{% endif %}>Event Planning</option>
+                                        <option value="Park News" {% if post.category == 'Park News' %}selected{% endif %}>Park News</option>
+                                        <option value="Tips & Tricks" {% if post.category == 'Tips & Tricks' %}selected{% endif %}>Tips & Tricks</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="slug" class="form-label">Slug</label>
+                                    <input type="text" class="form-control" id="slug" name="slug" value="{{ post.slug }}">
+                                    <div class="form-text">URL-friendly version of the title</div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="image" class="form-label">Featured Image</label>
+                                    <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                                    {% if post.image_url %}
+                                        <div class="mt-2">
+                                            <img src="{{ url_for('static', filename='images/blog/' + post.image_url) }}" alt="Current image" style="max-height: 150px;">
+                                            <p class="text-muted mt-1">Current image</p>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                                
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="is_published" name="is_published" {% if post.is_published %}checked{% endif %}>
+                                    <label class="form-check-label" for="is_published">
+                                        Published
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary">Update Post</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

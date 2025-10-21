@@ -1,0 +1,61 @@
+<!-- news.html - updated -->
+{% extends "base.html" %}
+
+{% block title %}News & Announcements - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">News & Announcements</h1>
+    <p class="lead text-center mb-5">Stay updated with the latest from SplashWave Water Park</p>
+    
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto">
+            {% for item in news_items %}
+            <div class="card border-0 shadow-sm mb-4">
+                {% if item.image_url %}
+                <img src="{{ url_for('static', filename='images/news/' + item.image_url) }}" class="card-img-top" alt="{{ item.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="badge bg-primary">News</span>
+                        <small class="text-muted">
+                            {% if item.event_date %}
+                            {{ item.event_date.strftime('%B %d, %Y') }}
+                            {% else %}
+                            {{ item.date_created.strftime('%B %d, %Y') }}
+                            {% endif %}
+                        </small>
+                    </div>
+                    <h3 class="card-title">{{ item.title }}</h3>
+                    <p class="card-text">{{ item.description }}</p>
+                    {% if item.start_time and item.end_time %}
+                    <div class="text-muted small mb-3">
+                        <i class="fas fa-clock me-1"></i> {{ item.start_time.strftime('%I:%M %p') }} - {{ item.end_time.strftime('%I:%M %p') }}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% else %}
+            <div class="text-center">
+                <p>No news items available at the moment.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="text-center mt-5">
+        <div class="bg-light p-5 rounded">
+            <h2 class="mb-3">Stay Updated</h2>
+            <p class="mb-4">Subscribe to our newsletter to receive the latest news and exclusive offers</p>
+            <form action="{{ url_for('main.subscribe') }}" method="POST" class="row g-3 justify-content-center">
+                <div class="col-auto">
+                    <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

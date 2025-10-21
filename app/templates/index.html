@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+
+{% block title %}Home - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section position-relative">
+    <div id="mainCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div class="carousel-image" style="background-image: url('{{ url_for('static', filename='images/hero1.jpg') }}');"></div>
+                <div class="carousel-caption">
+                    <h1 class="display-3 fw-bold">Experience Ultimate Water Fun</h1>
+                    <p class="lead">Thrilling rides, wave pools, and unforgettable memories await you</p>
+                    <a href="{{ url_for('booking.tickets') }}" class="btn btn-primary btn-lg mt-3">Book Tickets Now</a>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: url('{{ url_for('static', filename='images/hero2.jpg') }}');"></div>
+                <div class="carousel-caption">
+                    <h1 class="display-3 fw-bold">Family Fun For Everyone</h1>
+                    <p class="lead">Create lasting memories with your loved ones</p>
+                    <a href="{{ url_for('booking.tickets') }}" class="btn btn-primary btn-lg mt-3">Book Tickets Now</a>
+                </div>
+            </div>
+            <!-- New Hero 3 -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: url('{{ url_for('static', filename='images/hero3.jpg') }}');"></div>
+                <div class="carousel-caption">
+                    <h1 class="display-3 fw-bold">Thrilling Water Adventures</h1>
+                    <p class="lead">Experience heart-pounding excitement on our extreme water slides</p>
+                    <a href="{{ url_for('booking.tickets') }}" class="btn btn-primary btn-lg mt-3">Book Tickets Now</a>
+                </div>
+            </div>
+            <!-- New Hero 4 -->
+            <div class="carousel-item">
+                <div class="carousel-image" style="background-image: url('{{ url_for('static', filename='images/hero4.jpg') }}');"></div>
+                <div class="carousel-caption">
+                    <h1 class="display-3 fw-bold">Relaxing Tropical Paradise</h1>
+                    <p class="lead">Unwind in our lazy rivers and tranquil pool areas</p>
+                    <a href="{{ url_for('booking.tickets') }}" class="btn btn-primary btn-lg mt-3">Book Tickets Now</a>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#mainCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#mainCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</section>
+
+<!-- Highlights Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Why Choose SplashWave?</h2>
+            <p class="lead text-muted">We offer the best water park experience in the region</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="text-primary mb-3">
+                            <i class="fas fa-shield-alt fa-3x"></i>
+                        </div>
+                        <h4 class="card-title">Safety First</h4>
+                        <p class="card-text">Certified lifeguards and safety measures to ensure your fun is worry-free.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="text-primary mb-3">
+                            <i class="fas fa-utensils fa-3x"></i>
+                        </div>
+                        <h4 class="card-title">Delicious Food</h4>
+                        <p class="card-text">Multiple dining options with a variety of cuisines to satisfy all tastes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body text-center p-4">
+                        <div class="text-primary mb-3">
+                            <i class="fas fa-ticket-alt fa-3x"></i>
+                        </div>
+                        <h4 class="card-title">Easy Booking</h4>
+                        <p class="card-text">Book your tickets online and skip the queues for a seamless experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- index.html - update featured rides section -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Featured Attractions</h2>
+            <p class="lead text-muted">Thrilling rides and relaxing experiences for all ages</p>
+        </div>
+        <div class="row g-4">
+            {% for ride in featured_rides %}
+            <div class="col-md-4">
+                <div class="card h-100 ride-card">
+                    <img src="{{ url_for('static', filename='images/rides/' + ride.image_url) if ride.image_url else url_for('static', filename='images/ride-default.jpg') }}" class="card-img-top" alt="{{ ride.name }}" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ ride.name }}</h5>
+                        <p class="card-text">{{ ride.description|truncate(100) }}</p>
+                        <span class="badge bg-primary mb-2 text-capitalize">{{ ride.category }}</span>
+                        <a href="{{ url_for('main.rides') }}" class="btn btn-outline-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.rides') }}" class="btn btn-primary">View All Attractions</a>
+        </div>
+    </div>
+</section>
+
+<!-- Upcoming Events Section -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Upcoming Events</h2>
+            <p class="lead text-muted">Don't miss out on these exciting events</p>
+        </div>
+        <div class="row g-4">
+            {% for event in upcoming_events %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary text-white p-3 rounded text-center me-3">
+                                <h5 class="mb-0">{{ event.event_date.strftime('%d') }}</h5>
+                                <small>{{ event.event_date.strftime('%b') }}</small>
+                            </div>
+                            <h5 class="card-title mb-0">{{ event.title }}</h5>
+                        </div>
+                        <p class="card-text">{{ event.description|truncate(100) }}</p>
+                        <div class="text-muted small">
+                            <i class="fas fa-clock me-1"></i> {{ event.start_time.strftime('%I:%M %p') }} - {{ event.end_time.strftime('%I:%M %p') }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.events') }}" class="btn btn-outline-primary">View All Events</a>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">Ready for an Adventure?</h2>
+        <p class="lead mb-4">Book your tickets now and get ready for a splashing good time!</p>
+        <a href="{{ url_for('booking.tickets') }}" class="btn btn-light btn-lg">Book Your Visit</a>
+    </div>
+</section>
+
+<!-- Latest Blog Posts -->
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">From Our Blog</h2>
+            <p class="lead text-muted">Tips, news and updates from SplashWave</p>
+        </div>
+        <div class="row g-4">
+            {% for post in blog_posts %}
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <img src="{{ url_for('static', filename='images/blog/' ~ post.image_url if post.image_url else 'images/blog-default.jpg') }}" class="card-img-top" alt="{{ post.title }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ post.title }}</h5>
+                        <p class="card-text">{{ post.excerpt|truncate(100) }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">{{ post.published_date.strftime('%B %d, %Y') }}</small>
+                            <a href="{{ url_for('main.blog_post', slug=post.slug) }}" class="btn btn-sm btn-outline-primary">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.blog') }}" class="btn btn-primary">View All Posts</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

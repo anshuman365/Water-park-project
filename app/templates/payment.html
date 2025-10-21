@@ -1,0 +1,147 @@
+<!-- templates/payment.html -->
+{% extends "base.html" %}
+
+{% block title %}Payment - SplashWave Water Park{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-container {
+        max-width: 500px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    }
+    .razorpay-payment-button {
+        background-color: #526bf3;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 5px;
+        font-size: 16px;
+        cursor: pointer;
+        width: 100%;
+        margin-top: 1rem;
+    }
+    .razorpay-payment-button:hover {
+        background-color: #4258d4;
+    }
+    .loading {
+        display: none;
+        text-align: center;
+        margin: 1rem 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="payment-container text-center">
+        <h2 class="mb-4">Complete Your Payment</h2>
+        <div class="alert alert-info">
+            <p>Booking Details:</p>
+            <p><strong>Ticket Type:</strong> {{ booking_details.ticket_label }}</p>
+            <p><strong>Quantity:</strong> {{ booking_details.quantity }}</p>
+            <p><strong>Visit Date:</strong> {{ booking_details.visit_date }}</p>
+            <p><strong>Total Amount:</strong> ₹{{ booking_details.total_amount }}</p>
+        </div>
+        
+        <button id="rzp-button" class="razorpay-payment-button">Pay Now</button>
+        
+        <div class="loading" id="loading">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Processing payment...</p>
+        </div>
+        
+        <div class="mt-4">
+            <p class="text-muted">You will be redirected to Razorpay's secure payment gateway to complete your transaction.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const payButton = document.getElementById('rzp-button');
+    const loading = document.getElementById('loading');
+    
+    // Initialize Razorpay
+    const options = {
+        "key": "{{ razorpay_key }}",
+        "amount": "{{ booking_details.total_amount * 100 }}", // amount in paise
+        "currency": "INR",
+        "name": "SplashWave Water Park",
+        "description": "Booking Payment",
+        "image": "{{ url_for('static', filename='images/logo.png') }}",
+        "order_id": "{{ razorpay_order_id }}",
+        "handler": function (response) {
+            // Show loading state
+            payButton.style.display = 'none';
+            loading.style.display = 'block';
+            
+            // Submit payment verification to server
+            verifyPayment(response);
+        },
+        "prefill": {
+            "name": "{{ current_user.name if current_user.is_authenticated else '' }}",
+            "email": "{{ current_user.email if current_user.is_authenticated else '' }}",
+            "contact": "{{ current_user.phone if current_user.is_authenticated else '' }}"
+        },
+        "notes": {
+            "booking_reference": "{{ booking_details.ticket_type }}_{{ booking_details.visit_date }}"
+        },
+        "theme": {
+            "color": "#007bff"
+        }
+    };
+    
+    const rzp = new Razorpay(options);
+    
+    payButton.onclick = function(e) {
+        rzp.open();
+        e.preventDefault();
+    };
+    
+    function verifyPayment(response) {
+        // Send payment details to server for verification
+        fetch("{{ url_for('booking.verify_payment') }}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded",
+                "X-CSRFToken": "{{ csrf_token() }}"
+            },
+            body: new URLSearchParams({
+                'razorpay_order_id': response.razorpay_order_id,
+                'razorpay_payment_id': response.razorpay_payment_id,
+                'razorpay_signature': response.razorpay_signature
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                if (data.redirect) {
+                    window.location.href = data.redirect;
+                } else {
+                    window.location.href = data.redirect_url;
+                }
+            } else {
+                alert("Payment verification failed: " + data.message);
+                payButton.style.display = 'block';
+                loading.style.display = 'none';
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+            alert("An error occurred during payment verification.");
+            payButton.style.display = 'block';
+            loading.style.display = 'none';
+        });
+    }
+});
+</script>
+{% endblock %}

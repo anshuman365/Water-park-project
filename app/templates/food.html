@@ -1,0 +1,715 @@
+{% extends "base.html" %}
+
+{% block title %}Food & Dining - SplashWave Water Park{% endblock %}
+
+{% block extra_css %}
+<style>
+    .food-hero {
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 82, 155, 0.7)), url('static/images/food/food-hero.jpg');
+        background-size: cover;
+        background-position: center;
+        padding: 6rem 0;
+        color: white;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+    .restaurant-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        height: 100%;
+        position: relative;
+    }
+    .restaurant-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    .card-img-container {
+        height: 250px;
+        overflow: hidden;
+    }
+    .card-img-top {
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    .restaurant-card:hover .card-img-top {
+        transform: scale(1.05);
+    }
+    .card-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        z-index: 1;
+        font-size: 0.8rem;
+        padding: 0.5rem 1rem;
+    }
+    .price-tag {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #0d6efd;
+        margin: 0.5rem 0;
+    }
+    .food-category {
+        display: inline-block;
+        background: #f8f9fa;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    .food-icon {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+        color: #0d6efd;
+    }
+    .package-card {
+        border: 2px solid transparent;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+    }
+    .package-card:hover {
+        border-color: #0d6efd;
+        transform: translateY(-5px);
+    }
+    .popular-package {
+        border-color: #ffce3e;
+        position: relative;
+    }
+    .ribbon {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        width: 100px;
+        height: 100px;
+        overflow: hidden;
+    }
+    .ribbon span {
+        position: absolute;
+        top: 20px;
+        right: -25px;
+        transform: rotate(45deg);
+        width: 150px;
+        padding: 5px 0;
+        background: #20c997;
+        color: white;
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: bold;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    }
+    .dietary-icon {
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: #e3f2fd;
+        margin-right: 0.5rem;
+    }
+    .menu-highlight {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        border-radius: 15px;
+        padding: 2rem;
+    }
+    .modal-content {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    .modal-header {
+        background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+        color: white;
+    }
+    .food-carousel {
+        border-radius: 15px;
+        overflow: hidden;
+    }
+    .carousel-item img {
+        height: 400px;
+        object-fit: cover;
+    }
+    .cart-item {
+        border-bottom: 1px solid #eee;
+        padding: 10px 0;
+    }
+    .cart-total {
+        font-size: 1.2rem;
+        font-weight: bold;
+        border-top: 2px solid #eee;
+        padding-top: 10px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="food-hero">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h1 class="display-4 fw-bold mb-3">Food & Dining</h1>
+                <p class="lead mb-4">Savor the flavors with our diverse culinary offerings that cater to every taste and preference</p>
+                <div class="d-flex justify-content-center flex-wrap gap-2">
+                    <span class="badge bg-light text-dark fs-6 p-2"><i class="fas fa-utensils me-2"></i>Multiple Cuisines</span>
+                    <span class="badge bg-light text-dark fs-6 p-2"><i class="fas fa-leaf me-2"></i>Vegetarian & Vegan</span>
+                    <span class="badge bg-light text-dark fs-6 p-2"><i class="fas fa-seedling me-2"></i>Organic Options</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container mb-5">
+    <!-- Introduction -->
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <p class="lead">Enjoy a variety of delicious dining options throughout the park, from quick snacks to full meals that will satisfy every appetite. Our culinary team prepares fresh, high-quality dishes using locally sourced ingredients whenever possible.</p>
+        </div>
+    </div>
+
+    <!-- Featured Dishes Carousel -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Featured Dishes</h2>
+            <div id="foodCarousel" class="carousel slide food-carousel shadow-sm" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    {% for i in range(featured_dishes|length) %}
+                    <button type="button" data-bs-target="#foodCarousel" data-bs-slide-to="{{ i }}" {% if i == 0 %}class="active"{% endif %}></button>
+                    {% endfor %}
+                </div>
+                <div class="carousel-inner">
+                    {% for dish in featured_dishes %}
+                    <div class="carousel-item {% if loop.first %}active{% endif %}">
+                        <img src="{{ dish.image_url or 'https://source.unsplash.com/random/800x400/?food' }}" class="d-block w-100" alt="{{ dish.name }}">
+                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded p-3">
+                            <h3>{{ dish.name }}</h3>
+                            <p>{{ dish.description }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#foodCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#foodCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Restaurants -->
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="fw-bold">Our Dining Venues</h2>
+            <p class="lead text-muted">Discover our diverse food outlets throughout the park</p>
+        </div>
+        
+        {% for restaurant in restaurants %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card restaurant-card h-100 shadow-sm">
+                {% if loop.index0 == 0 %}<span class="card-badge bg-success">MOST POPULAR</span>{% endif %}
+                {% if loop.index0 == 4 %}<span class="card-badge bg-warning text-dark">NEW</span>{% endif %}
+                {% if loop.index0 == 2 %}<span class="card-badge bg-info">REFRESHING</span>{% endif %}
+                
+                <div class="card-img-container">
+                    <img src="{{ url_for('static', filename='images/food/' + restaurant.image_url) if restaurant.image_url else 'https://source.unsplash.com/random/400x300/?restaurant' }}" class="card-img-top" alt="{{ restaurant.name }}">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ restaurant.name }}</h3>
+                    <p class="card-text">{{ restaurant.description }}</p>
+                    <div class="mb-3">
+                        <span class="food-category"><i class="fas fa-utensils me-1"></i> {{ restaurant.cuisine_type }}</span>
+                    </div>
+                    <ul class="list-unstyled">
+                        <li><strong><i class="fas fa-tag me-2"></i>Price Range:</strong> {{ restaurant.price_range }}</li>
+                        <li><strong><i class="fas fa-clock me-2"></i>Hours:</strong> {{ restaurant.opening_time.strftime('%H:%M') if restaurant.opening_time else '' }} - {{ restaurant.closing_time.strftime('%H:%M') if restaurant.closing_time else '' }}</li>
+                        <li><strong><i class="fas fa-map-marker-alt me-2"></i>Location:</strong> {{ restaurant.location }}</li>
+                    </ul>
+                </div>
+                <div class="card-footer bg-transparent text-center pt-0">
+                    <a href="{{ url_for('food.menu', restaurant_id=restaurant.id) }}" class="btn btn-outline-primary me-2">View Menu</a>
+                    {% if restaurant.accepts_reservations %}
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reservationModal" data-restaurant="{{ restaurant.id }}">Reserve Table</button>
+                    {% else %}
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#quickOrderModal" data-restaurant="{{ restaurant.id }}">Quick Order</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Menu Highlights -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="menu-highlight shadow-sm">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h2>Today's Special</h2>
+                        <h3 class="text-primary">{{ todays_special.name }}</h3>
+                        <p>{{ todays_special.description }}</p>
+                        <div class="price-tag">₹{{ todays_special.price }}</div>
+                        <p class="text-muted">Available at {{ todays_special.restaurant_names }} until 8 PM</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <img src="{{ url_for('static', filename='images/food/' + todays_special.image_url) if todays_special.image_url else url_for('static', filename='images/food/0f4e65f8f15c460abcab8092a7e2734d_1000304354.jpg') }}" alt="Today's Special {{todays_special.image_url}}" class="img-fluid rounded shadow">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Food Packages -->
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-4">
+            <h2 class="fw-bold">Food Packages</h2>
+            <p class="lead text-muted">Upgrade your visit with our meal packages for the best value</p>
+        </div>
+        
+        {% for package in food_packages %}
+        <div class="col-md-4 mb-4">
+            <div class="card package-card h-100 shadow-sm text-center {% if package.is_popular %}popular-package{% endif %}">
+                {% if package.is_popular %}<div class="ribbon"><span>POPULAR</span></div>{% endif %}
+                <div class="card-body p-4">
+                    <div class="food-icon">
+                        <i class="fas {{ package.icon }}"></i>
+                    </div>
+                    <h3 class="card-title">{{ package.name }}</h3>
+                    <div class="price-tag">₹{{ package.price }}</div>
+                    <p class="card-text">{{ package.description }}</p>
+                    <ul class="list-unstyled text-start">
+                        {% for feature in package.features %}
+                        <li><i class="fas fa-check text-success me-2"></i> {{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="card-footer bg-transparent pt-0">
+                    <button class="btn {% if package.is_popular %}btn-primary{% else %}btn-outline-primary{% endif %} w-100" data-bs-toggle="modal" data-bs-target="#packageModal" data-package="{{ package.id }}">Add to Booking</button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- Dietary Accommodations -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4">Dietary Accommodations</h3>
+                    <p class="text-center">We cater to various dietary needs to ensure everyone enjoys their dining experience</p>
+                    
+                    <div class="row text-center mt-4">
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="dietary-icon mx-auto mb-2">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h5>Vegetarian</h5>
+                            <p class="small">Wide selection of plant-based dishes</p>
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="dietary-icon mx-auto mb-2">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h5>Vegan</h5>
+                            <p class="small">Dedicated vegan options available</p>
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="dietary-icon mx-auto mb-2">
+                                <i class="fas fa-bread-slice"></i>
+                            </div>
+                            <h5>Gluten-Free</h5>
+                            <p class="small">Gluten-free alternatives offered</p>
+                        </div>
+                        <div class="col-md-3 col-6 mb-3">
+                            <div class="dietary-icon mx-auto mb-2">
+                                <i class="fas fa-allergies"></i>
+                            </div>
+                            <h5>Allergy-Friendly</h5>
+                            <p class="small">We accommodate common food allergies</p>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4">
+                        <h5><i class="fas fa-info-circle me-2"></i>Special Requests</h5>
+                        <p class="mb-0">Please inform our staff about any dietary restrictions or allergies, and we'll be happy to assist you. Our chefs can customize many dishes to meet your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reservation Modal -->
+<div class="modal fade" id="reservationModal" tabindex="-1" aria-labelledby="reservationModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="reservationModalLabel">Make a Reservation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="reservationForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" id="reservationRestaurant" name="restaurant_id">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="reservationDate" class="form-label">Date</label>
+                        <input type="date" class="form-control" id="reservationDate" name="reservation_date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reservationTime" class="form-label">Time</label>
+                        <select class="form-select" id="reservationTime" name="reservation_time" required>
+                            <option value="">Select time</option>
+                            {% for hour in range(11, 20) %}
+                                {% for minute in ['00', '30'] %}
+                                    <option value="{{ hour }}:{{ minute }}">{{ hour }}:{{ minute }}</option>
+                                {% endfor %}
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reservationGuests" class="form-label">Number of Guests</label>
+                        <select class="form-select" id="reservationGuests" name="party_size" required>
+                            <option value="1">1 person</option>
+                            <option value="2">2 people</option>
+                            <option value="3">3 people</option>
+                            <option value="4">4 people</option>
+                            <option value="5">5 people</option>
+                            <option value="6">6 people</option>
+                            <option value="7">7 people</option>
+                            <option value="8">8 people</option>
+                            <option value="9">9+ people (please specify in notes)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="reservationNotes" class="form-label">Special Requests</label>
+                        <textarea class="form-control" id="reservationNotes" name="special_requests" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Make Reservation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Package Modal -->
+<div class="modal fade" id="packageModal" tabindex="-1" aria-labelledby="packageModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="packageModalLabel">Add Food Package</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="packageForm">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <input type="hidden" id="packageType" name="package_type">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="packageQuantity" class="form-label">Quantity</label>
+                        <input type="number" class="form-control" id="packageQuantity" name="quantity" min="1" value="1" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="visitDatePackage" class="form-label">Visit Date</label>
+                        <input type="date" class="form-control" id="visitDatePackage" name="visit_date" required>
+                    </div>
+                    <div class="bg-light p-3 rounded">
+                        <h6>Order Summary</h6>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Package:</span>
+                            <span id="packageName">Basic Meal Package</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Price per package:</span>
+                            <span id="packagePrice">₹499</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Quantity:</span>
+                            <span id="packageQty">1</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between fw-bold">
+                            <span>Total Amount:</span>
+                            <span id="packageTotal">₹499</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add to Booking</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="paymentModalLabel">Complete Payment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="paymentContent">
+                    <!-- Payment content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- QR Code Modal -->
+<div class="modal fade" id="qrCodeModal" tabindex="-1" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="qrCodeModalLabel">Your Order Confirmation</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <p>Your order has been confirmed! Show this QR code at the restaurant to claim your order.</p>
+                <img id="qrCodeImage" src="" alt="QR Code" class="img-fluid mb-3">
+                <p class="text-muted">Order ID: <span id="orderId"></span></p>
+                <a href="{{ url_for('food.my_orders') }}" class="btn btn-primary">View My Orders</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set minimum date for reservation and package forms to today
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('reservationDate').setAttribute('min', today);
+    document.getElementById('visitDatePackage').setAttribute('min', today);
+    
+    // Package data from backend
+    const packages = {
+        {% for package in food_packages %}
+        '{{ package.id }}': { name: '{{ package.name }}', price: {{ package.price }} },
+        {% endfor %}
+    };
+    
+    // Package Modal Handler
+    const packageModal = document.getElementById('packageModal');
+    packageModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const packageKey = button.getAttribute('data-package');
+        const packageData = packages[packageKey];
+        
+        document.getElementById('packageType').value = packageKey;
+        document.getElementById('packageName').textContent = packageData.name;
+        document.getElementById('packagePrice').textContent = `₹${packageData.price}`;
+        updatePackageTotal();
+    });
+    
+    // Update package total when quantity changes
+    const packageQuantity = document.getElementById('packageQuantity');
+    packageQuantity.addEventListener('change', updatePackageTotal);
+    packageQuantity.addEventListener('input', updatePackageTotal);
+    
+    function updatePackageTotal() {
+        const packageKey = document.getElementById('packageType').value;
+        const quantity = parseInt(packageQuantity.value) || 0;
+        const price = packages[packageKey].price * quantity;
+        
+        document.getElementById('packageQty').textContent = quantity;
+        document.getElementById('packageTotal').textContent = `₹${price}`;
+    }
+    
+    // Reservation Modal Handler
+    const reservationModal = document.getElementById('reservationModal');
+    reservationModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const restaurantId = button.getAttribute('data-restaurant');
+        document.getElementById('reservationRestaurant').value = restaurantId;
+    });
+    
+    // Handle reservation form submission
+    const reservationForm = document.getElementById('reservationForm');
+    if (reservationForm) {
+        reservationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(reservationForm);
+            const data = Object.fromEntries(formData.entries());
+            
+            fetch("{{ url_for('food.make_reservation') }}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": data.csrf_token
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Reservation made successfully!');
+                    reservationForm.reset();
+                    bootstrap.Modal.getInstance(reservationModal).hide();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again.');
+            });
+        });
+    }
+    
+    // Handle package form submission
+    const packageForm = document.getElementById('packageForm');
+    if (packageForm) {
+        packageForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!isUserLoggedIn()) {
+                alert('Please log in to purchase a food package');
+                window.location.href = "{{ url_for('auth.login') }}";
+                return;
+            }
+            
+            const formData = new FormData(packageForm);
+            const data = Object.fromEntries(formData.entries());
+            
+            // Add debug logging
+            console.log('Submitting package order:', data);
+            
+            fetch("{{ url_for('food.order_food_package') }}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": data.csrf_token
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                console.log('Response status:', response.status);
+                if (!response.ok) {
+                    throw new Error('Network response was not ok');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Response data:', data);
+                if (data.success) {
+                    // Initialize Razorpay payment
+                    initiateRazorpayPayment(data, 'package');
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('An error occurred. Please try again. Check console for details.');
+            });
+        });
+    }
+
+    function isUserLoggedIn() {
+        // Check if user is logged in (this is a simplified check)
+        return {{ 'true' if session.get('user_id') else 'false' }};
+    }
+    
+    function initiateRazorpayPayment(data, type) {
+        const options = {
+            key: data.key,
+            amount: data.amount,
+            currency: data.currency,
+            name: 'SplashWave Water Park',
+            description: type === 'package' ? 'Food Package' : 'Food Order',
+            order_id: data.razorpay_order_id,
+            handler: function(response) {
+                // Handle payment success
+                console.log('Razorpay payment successful:', response);
+                verifyPayment(data.order_id, response, type);
+            },
+            prefill: {
+                name: '{{ session.get("user_name", "") }}',
+                email: '{{ session.get("user_email", "") }}',
+                contact: '{{ session.get("user_phone", "") }}'
+            },
+            theme: {
+                color: '#0d6efd'
+            },
+            modal: {
+                ondismiss: function() {
+                    console.log('Payment modal dismissed');
+                    // Handle payment cancellation if needed
+                }
+            }
+        };
+        
+        const rzp = new Razorpay(options);
+        rzp.open();
+    }
+    
+    function verifyPayment(orderId, paymentResponse, type) {
+        const csrfToken = document.querySelector('input[name="csrf_token"]').value;
+        
+        // Use the correct endpoint based on order type
+        const url = type === 'package' ? "{{ url_for('food.confirm_package_order') }}" : "{{ url_for('food.confirm_order') }}";
+        
+        console.log('Verifying payment with:', {orderId, paymentResponse, type, url});
+        
+        fetch(url, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": csrfToken
+            },
+            body: JSON.stringify({
+                order_id: orderId,
+                payment_id: paymentResponse.razorpay_payment_id,
+                signature: paymentResponse.razorpay_signature
+            })
+        })
+        .then(response => {
+            console.log('Verification response status:', response.status);
+            if (!response.ok) {
+                throw new Error('Verification response not OK');
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Verification response data:', data);
+            if (data.success) {
+                // Show QR code
+                document.getElementById('qrCodeImage').src = data.qr_code;
+                document.getElementById('orderId').textContent = orderId;
+                
+                // Hide payment modal and show QR code modal
+                const paymentModal = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+                if (paymentModal) paymentModal.hide();
+                
+                const qrModal = new bootstrap.Modal(document.getElementById('qrCodeModal'));
+                qrModal.show();
+            } else {
+                alert('Payment verification failed: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Verification error:', error);
+            alert('An error occurred during payment verification. Check console for details.');
+        });
+    }
+}); 
+</script>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Menu Management - {{ restaurant.name }} - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Menu Management - {{ restaurant.name }}</h1>
+        <div>
+            <a href="{{ url_for('admin.add_menu_item', restaurant_id=restaurant.id) }}" class="btn btn-primary me-2">
+                <i class="fas fa-plus me-2"></i>Add Menu Item
+            </a>
+            <a href="{{ url_for('admin.manage_food') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Back to Restaurants
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    {% if menu_items %}
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Dietary</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in menu_items %}
+                                <tr>
+                                    <td>
+                                        {% if item.image_url %}
+                                        <img src="{{ url_for('static', filename='images/food/' + item.image_url) }}" alt="{{ item.name }}" class="img-thumbnail" style="width: 80px; height: 80px; object-fit: cover;">
+                                        {% else %}
+                                        <div class="bg-secondary d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                                            <i class="fas fa-utensils text-light"></i>
+                                        </div>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ item.name }}</td>
+                                    <td>{{ item.category }}</td>
+                                    <td>₹{{ item.price }}</td>
+                                    <td>
+                                        {% if item.is_vegetarian %}<span class="badge bg-success me-1">Vegetarian</span>{% endif %}
+                                        {% if item.is_vegan %}<span class="badge bg-primary me-1">Vegan</span>{% endif %}
+                                        {% if item.is_gluten_free %}<span class="badge bg-info">Gluten-Free</span>{% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-{% if item.is_available %}success{% else %}danger{% endif %}">
+                                            {% if item.is_available %}Available{% else %}Unavailable{% endif %}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <a href="{{ url_for('admin.edit_menu_item', item_id=item.id) }}" class="btn btn-sm btn-outline-secondary">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="{{ url_for('admin.delete_menu_item', item_id=item.id) }}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this menu item?')">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5">
+                        <i class="fas fa-utensils fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">No menu items found. Add your first menu item.</p>
+                        <a href="{{ url_for('admin.add_menu_item', restaurant_id=restaurant.id) }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-2"></i>Add Menu Item
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

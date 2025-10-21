@@ -1,0 +1,519 @@
+{% extends "base.html" %}
+
+{% block title %}About Us - SplashWave Water Park{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .about-hero {
+        background: linear-gradient(rgba(0, 82, 155, 0.7), rgba(0, 128, 255, 0.7)), url('{{ url_for('static', filename='images/tickets-hero.jpg') }}');
+        background-size: cover;
+        background-position: center;
+        padding: 6rem 0;
+        color: white;
+        
+        text-align: center;
+    }
+    
+    /* Section Styling */
+    .about-section {
+        padding: 5rem 0;
+    }
+    
+    .about-section-alt {
+        background-color: #f8f9fa;
+    }
+    
+    /* Team Members */
+    .team-member {
+        transition: transform 0.3s ease;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    
+    .team-member:hover {
+        transform: translateY(-10px);
+    }
+    
+    .team-img {
+        width: 180px;
+        height: 180px;
+        object-fit: cover;
+        border: 5px solid #fff;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Awards */
+    .award-card {
+        border: none;
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        height: 100%;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    }
+    
+    .award-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* Stats Counter */
+    .stats-section {
+        background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+        color: white;
+        padding: 4rem 0;
+    }
+    
+    .stat-item {
+        text-align: center;
+        padding: 1.5rem;
+    }
+    
+    .stat-number {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 0.5rem;
+    }
+    
+    /* Timeline */
+    .timeline {
+        position: relative;
+        padding: 2rem 0;
+    }
+    
+    .timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background: #0d6efd;
+    }
+    
+    .timeline-item {
+        position: relative;
+        margin-bottom: 3rem;
+        width: 50%;
+        padding: 0 40px;
+    }
+    
+    .timeline-item:nth-child(odd) {
+        left: 0;
+        padding-right: 70px;
+    }
+    
+    .timeline-item:nth-child(even) {
+        left: 50%;
+        padding-left: 70px;
+    }
+    
+    .timeline-content {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+    
+    .timeline-content::after {
+        content: '';
+        position: absolute;
+        top: 20px;
+        width: 20px;
+        height: 20px;
+        background: white;
+        transform: rotate(45deg);
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::after {
+        right: -10px;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-content::after {
+        left: -10px;
+    }
+    
+    .timeline-dot {
+        position: absolute;
+        top: 20px;
+        width: 20px;
+        height: 20px;
+        background: #0d6efd;
+        border-radius: 50%;
+        border: 4px solid white;
+        box-shadow: 0 0 0 3px #0d6efd;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-dot {
+        right: -10px;
+    }
+    
+    .timeline-item:nth-child(even) .timeline-dot {
+        left: -10px;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .timeline::before {
+            left: 30px;
+        }
+        
+        .timeline-item {
+            width: 100%;
+            padding-left: 70px;
+            padding-right: 0;
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 0;
+            padding-left: 70px;
+            padding-right: 0;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after,
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+            right: auto;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot,
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: 20px;
+            right: auto;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<style>
+.diagonal-fixed {
+    position: relative;
+    background: url('{{ url_for('static', filename='images/diagonal-bg.jpg') }}') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    text-align: center;
+    padding: 8rem 2rem;
+
+    /* Diagonal cut from left → right (top tilted ~30°) */
+    clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%);
+    /* Try adjusting 10% and 90% for more/less tilt */
+}
+
+.diagonal-fixed::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.45); /* dark overlay */
+    z-index: 1;
+}
+
+.diagonal-content {
+    position: relative;
+    z-index: 5;
+    max-width: 800px;
+    margin: auto;
+}
+</style>
+
+<!-- Hero Section -->
+<section class="about-hero">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h1 class="display-3 fw-bold mb-3">About SplashWave Water Park</h1>
+                <p class="lead mb-4">Where fun meets adventure in every drop!</p>
+                <a href="{{ url_for('booking.tickets') }}" class="btn btn-light btn-lg px-4 me-2">Plan Your Visit</a>
+                <a href="{{ url_for('main.contact') }}" class="btn btn-outline-light btn-lg px-4">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="500000">0</div>
+                    <div class="stat-label">Annual Visitors</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="20">0</div>
+                    <div class="stat-label">Thrilling Rides</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="13">0</div>
+                    <div class="stat-label">Years of Fun</div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="50">0</div>
+                    <div class="stat-label">Awards Won</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Our Story Section -->
+<section class="about-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <img src="{{ url_for('static', filename='images/about-park.jpg') }}" alt="SplashWave Water Park" class="img-fluid rounded shadow-lg">
+            </div>
+            <div class="col-lg-6">
+                <h2 class="mb-4">Our Story</h2>
+                <p class="lead">Founded in 2010, SplashWave Water Park has grown from a small family attraction to one of the region's premier water adventure destinations.</p>
+                <p>What started as a dream to create a place where families could create lasting memories has evolved into a 20-acre water wonderland. Over the years, we've expanded our facilities, added thrilling new rides, and maintained our commitment to safety and customer satisfaction.</p>
+                <p>Today, we welcome over 500,000 visitors annually and continue to innovate with new attractions each season.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Diagonal Fixed Background Section -->
+<section class="diagonal-fixed">
+  <div class="diagonal-content">
+    <h2>Thrill Beyond Limits</h2>
+    <p>Ride the waves, feel the adventure!</p>
+  </div>
+</section>
+
+
+<!-- Mission Section -->
+<section class="about-section about-section-alt">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 order-lg-2 mb-5 mb-lg-0">
+                <img src="{{ url_for('static', filename='images/mission.jpg') }}" alt="Our Mission" class="img-fluid rounded shadow-lg">
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <h2 class="mb-4">Our Mission</h2>
+                <p>At SplashWave, our mission is simple: to provide a safe, clean, and exhilarating water park experience for guests of all ages. We're committed to:</p>
+                <div class="d-flex mb-3">
+                    <div class="me-4">
+                        <i class="fas fa-shield-alt fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h5>Safety First</h5>
+                        <p>Maintaining the highest safety standards with certified lifeguards and regular inspections.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-3">
+                    <div class="me-4">
+                        <i class="fas fa-smile fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h5>Exceptional Service</h5>
+                        <p>Providing friendly, helpful service to ensure your day is unforgettable.</p>
+                    </div>
+                </div>
+                <div class="d-flex mb-3">
+                    <div class="me-4">
+                        <i class="fas fa-leaf fa-2x text-primary"></i>
+                    </div>
+                    <div>
+                        <h5>Environmental Responsibility</h5>
+                        <p>Implementing sustainable practices to protect our planet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Timeline Section -->
+<section class="about-section">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Journey</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h5>2010</h5>
+                    <h4>Grand Opening</h4>
+                    <p>SplashWave Water Park opened its doors with 5 main attractions and a vision for family fun.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h5>2014</h5>
+                    <h4>First Expansion</h4>
+                    <p>Added the Thunder Rapids and Wave Pool, increasing capacity by 40%.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h5>2018</h5>
+                    <h4>Award Recognition</h4>
+                    <p>Received "Best Family Entertainment" award for the first time.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h5>2022</h5>
+                    <h4>Major Renovation</h4>
+                    <p>Completed $5M renovation adding 4 new thrill rides and expanding food facilities.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Awards Section -->
+<section class="about-section about-section-alt">
+    <div class="container">
+        <h2 class="text-center mb-5">Awards & Recognitions</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="award-card text-center p-4">
+                    <div class="mb-4">
+                        <i class="fas fa-trophy fa-3x text-warning"></i>
+                    </div>
+                    <h4>Best Family Entertainment</h4>
+                    <p class="text-muted">Tourism Excellence Awards 2022</p>
+                    <p>Recognized for our outstanding family-friendly attractions and services.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="award-card text-center p-4">
+                    <div class="mb-4">
+                        <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                    </div>
+                    <h4>Safety Excellence Award</h4>
+                    <p class="text-muted">International Aquatics Association 2021</p>
+                    <p>Awarded for our impeccable safety record and procedures.</p>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="award-card text-center p-4">
+                    <div class="mb-4">
+                        <i class="fas fa-leaf fa-3x text-success"></i>
+                    </div>
+                    <h4>Green Business Certification</h4>
+                    <p class="text-muted">Environmental Protection Agency 2020</p>
+                    <p>Recognized for our sustainable operations and environmental initiatives.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="about-section">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Leadership Team</h2>
+        <p class="text-center lead mb-5">Behind every great experience at SplashWave is our dedicated team of professionals committed to making your visit memorable.</p>
+        
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/team1.jpg') }}" alt="Rajesh Kumar" class="team-img rounded-circle mb-3">
+                    <h4>Rajesh Kumar</h4>
+                    <p class="text-muted">Park Manager</p>
+                    <div class="social-links">
+                        <a href="#" class="text-primary me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-primary me-2"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/team2.jpg') }}" alt="Priya Sharma" class="team-img rounded-circle mb-3">
+                    <h4>Priya Sharma</h4>
+                    <p class="text-muted">Head of Safety</p>
+                    <div class="social-links">
+                        <a href="#" class="text-primary me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-primary me-2"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/team3.jpg') }}" alt="Vikram Singh" class="team-img rounded-circle mb-3">
+                    <h4>Vikram Singh</h4>
+                    <p class="text-muted">Operations Director</p>
+                    <div class="social-links">
+                        <a href="#" class="text-primary me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-primary me-2"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="team-member">
+                    <img src="{{ url_for('static', filename='images/team4.jpg') }}" alt="Anjali Patel" class="team-img rounded-circle mb-3">
+                    <h4>Anjali Patel</h4>
+                    <p class="text-muted">Guest Services Manager</p>
+                    <div class="social-links">
+                        <a href="#" class="text-primary me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-primary me-2"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action -->
+<section class="about-section-alt text-center">
+    <div class="container">
+        <h2 class="mb-4">Ready to Make a Splash?</h2>
+        <p class="lead mb-4">Join thousands of happy visitors and create unforgettable memories at SplashWave Water Park</p>
+        <a href="{{ url_for('booking.tickets') }}" class="btn btn-primary btn-lg px-5">Book Your Tickets Now</a>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Animate stats counter
+    document.addEventListener('DOMContentLoaded', function() {
+        const counters = document.querySelectorAll('.stat-number');
+        const speed = 200;
+        
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-count');
+            let count = 0;
+            
+            const updateCount = () => {
+                const increment = target / speed;
+                
+                if (count < target) {
+                    count += increment;
+                    counter.innerText = Math.ceil(count);
+                    setTimeout(updateCount, 1);
+                } else {
+                    counter.innerText = target.toLocaleString();
+                }
+            };
+            
+            // Start counting when element is in viewport
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        updateCount();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            
+            observer.observe(counter);
+        });
+    });
+</script>
+{% endblock %}

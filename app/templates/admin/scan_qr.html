@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}Scan QR Code - SplashWave Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    #reader {
+        width: 100%;
+        height: 300px;
+        border: 2px dashed #ccc;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h3 class="mb-0">QR Code Scanner</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div id="reader">
+                                <div class="text-center text-muted">
+                                    <i class="fas fa-qrcode fa-3x mb-2"></i>
+                                    <p>Camera feed will appear here</p>
+                                </div>
+                            </div>
+                            <div class="text-center mt-3">
+                                <button id="startScanner" class="btn btn-primary">
+                                    <i class="fas fa-camera me-2"></i>Start Scanner
+                                </button>
+                                <button id="stopScanner" class="btn btn-secondary d-none">
+                                    <i class="fas fa-stop me-2"></i>Stop Scanner
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Manual QR Code Entry</h5>
+                            <form id="manualQrForm">
+                            	<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <div class="mb-3">
+                                    <label for="qrData" class="form-label">QR Code Data</label>
+                                    <textarea class="form-control" id="qrData" name="qr_data" rows="5" placeholder="Paste QR code data here"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">
+                                    <i class="fas fa-check me-2"></i>Verify QR Code
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="scanResult" class="mt-4 d-none">
+                        <h5>Scan Result</h5>
+                        <div class="alert alert-info d-none" id="noResultMessage">
+                            <i class="fas fa-info-circle me-2"></i>No QR code data found.
+                        </div>
+                        <div class="card d-none" id="foodOrderResult">
+                            <div class="card-header bg-success text-white">
+                                <h6 class="mb-0">Food Order Verification</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Order ID:</strong> <span id="resultOrderId"></span></p>
+                                        <p><strong>Customer:</strong> <span id="resultCustomer"></span></p>
+                                        <p><strong>Restaurant:</strong> <span id="resultRestaurant"></span></p>
+                                        <p><strong>Total Amount:</strong> ₹<span id="resultAmount"></span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Status:</strong> <span id="resultStatus" class="badge bg-success">Verified</span></p>
+                                        <p><strong>Order Date:</strong> <span id="resultOrderDate"></span></p>
+                                        <div id="orderItemsList"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card d-none" id="packageOrderResult">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0">Food Package Verification</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Order ID:</strong> <span id="resultPackageOrderId"></span></p>
+                                        <p><strong>Customer:</strong> <span id="resultPackageCustomer"></span></p>
+                                        <p><strong>Package Type:</strong> <span id="resultPackageType"></span></p>
+                                        <p><strong>Quantity:</strong> <span id="resultPackageQuantity"></span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Visit Date:</strong> <span id="resultVisitDate"></span></p>
+                                        <p><strong>Total Amount:</strong> ₹<span id="resultPackageAmount"></span></p>
+                                        <p><strong>Status:</strong> <span id="resultPackageStatus" class="badge bg-success">Verified</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Include the html5-qrcode library -->
+<script src="https://unpkg.com/html5-qrcode/minified/html5-qrcode.min.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const startButton = document.getElementById('startScanner');
+    const stopButton = document.getElementById('stopScanner');
+    const reader = document.getElementById('reader');
+    const manualForm = document.getElementById('manualQrForm');
+    const scanResult = document.getElementById('scanResult');
+    const noResultMessage = document.getElementById('noResultMessage');
+    const foodOrderResult = document.getElementById('foodOrderResult');
+    const packageOrderResult = document.getElementById('packageOrderResult');
+    
+    let html5QrcodeScanner = null;
+    
+    // Start scanner button
+    startButton.addEventListener('click', function() {
+        startButton.classList.add('d-none');
+        stopButton.classList.remove('d-none');
+        
+        // Initialize the scanner
+        html5QrcodeScanner = new Html5QrcodeScanner(
+            "reader", 
+            { 
+                fps: 10, 
+                qrbox: { width: 250, height: 250 } 
+            },
+            /* verbose= */ false
+        );
+        
+        html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+    });
+    
+    // Stop scanner button
+    stopButton.addEventListener('click', function() {
+        if (html5QrcodeScanner) {
+            html5QrcodeScanner.clear().then(() => {
+                startButton.classList.remove('d-none');
+                stopButton.classList.add('d-none');
+                reader.innerHTML = '<div class="text-center text-muted"><i class="fas fa-qrcode fa-3x mb-2"></i><p>Camera feed will appear here</p></div>';
+            }).catch(err => {
+                console.error("Failed to clear scanner", err);
+            });
+        }
+    });
+    
+    // Handle manual form submission
+    manualForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const qrData = document.getElementById('qrData').value;
+        if (qrData) {
+            processQrData(qrData);
+        }
+    });
+    
+    // Handle scan success
+    function onScanSuccess(decodedText, decodedResult) {
+        processQrData(decodedText);
+        
+        // Stop scanner after successful scan
+        if (html5QrcodeScanner) {
+            html5QrcodeScanner.clear();
+            startButton.classList.remove('d-none');
+            stopButton.classList.add('d-none');
+            reader.innerHTML = '<div class="text-center text-muted"><i class="fas fa-qrcode fa-3x mb-2"></i><p>Camera feed will appear here</p></div>';
+        }
+    }
+    
+    // Handle scan failure
+    function onScanFailure(error) {
+        // console.warn(`QR error = ${error}`);
+    }
+    
+    // Process QR data
+    function processQrData(qrData) {
+        scanResult.classList.remove('d-none');
+        noResultMessage.classList.add('d-none');
+        foodOrderResult.classList.add('d-none');
+        packageOrderResult.classList.add('d-none');
+        
+        // Try to parse the QR data
+        try {
+            const data = JSON.parse(qrData);
+            
+            if (data.order_id) {
+                // This is a food order QR code
+                displayFoodOrderResult(data);
+            } else if (data.package_order_id) {
+                // This is a food package QR code
+                displayPackageOrderResult(data);
+            } else {
+                showNoResult();
+            }
+        } catch (e) {
+            showNoResult();
+        }
+    }
+    
+    // Display food order result
+    function displayFoodOrderResult(data) {
+        foodOrderResult.classList.remove('d-none');
+        
+        // In a real implementation, you would fetch order details from your backend
+        // For now, we'll just display the data from the QR code
+        document.getElementById('resultOrderId').textContent = data.order_id;
+        document.getElementById('resultCustomer').textContent = "Customer Name"; // Would come from backend
+        document.getElementById('resultRestaurant').textContent = "Restaurant Name"; // Would come from backend
+        document.getElementById('resultAmount').textContent = data.total_amount;
+        document.getElementById('resultOrderDate').textContent = new Date().toLocaleString();
+        
+        // Clear previous items
+        const itemsList = document.getElementById('orderItemsList');
+        itemsList.innerHTML = '';
+        
+        // Add order items
+        if (data.items && data.items.length > 0) {
+            const itemsHeader = document.createElement('p');
+            itemsHeader.innerHTML = '<strong>Order Items:</strong>';
+            itemsList.appendChild(itemsHeader);
+            
+            const ul = document.createElement('ul');
+            data.items.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.quantity}x ${item.name} - ₹${item.price * item.quantity}`;
+                ul.appendChild(li);
+            });
+            itemsList.appendChild(ul);
+        }
+    }
+    
+    // Display package order result
+    function displayPackageOrderResult(data) {
+        packageOrderResult.classList.remove('d-none');
+        
+        // In a real implementation, you would fetch order details from your backend
+        document.getElementById('resultPackageOrderId').textContent = data.package_order_id;
+        document.getElementById('resultPackageCustomer').textContent = "Customer Name"; // Would come from backend
+        document.getElementById('resultPackageType').textContent = data.package_type;
+        document.getElementById('resultPackageQuantity').textContent = data.quantity;
+        document.getElementById('resultVisitDate').textContent = data.visit_date;
+        document.getElementById('resultPackageAmount').textContent = data.total_amount;
+    }
+    
+    // Show no result message
+    function showNoResult() {
+        noResultMessage.classList.remove('d-none');
+    }
+});
+</script>
+{% endblock %}

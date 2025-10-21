@@ -1,0 +1,397 @@
+{% extends "base.html" %}
+
+{% block title %}Checkout - {{ restaurant.name }} - SplashWave Water Park{% endblock %}
+
+{% block extra_css %}
+<style>
+    .checkout-container {
+        background-color: #f8f9fa;
+        padding: 2rem 0;
+    }
+    .order-summary {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+    .checkout-form {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        padding: 2rem;
+    }
+    .order-item {
+        border-bottom: 1px solid #eee;
+        padding: 1rem 0;
+    }
+    .total-row {
+        font-weight: bold;
+        font-size: 1.2rem;
+        border-top: 2px solid #0d6efd;
+        padding-top: 1rem;
+    }
+    .order-type-btn {
+        padding: 1rem;
+        text-align: center;
+        border: 2px solid #dee2e6;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+    .order-type-btn.active {
+        border-color: #0d6efd;
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+    .order-type-btn i {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+        color: #6c757d;
+    }
+    .order-type-btn.active i {
+        color: #0d6efd;
+    }
+    .payment-code {
+        font-family: monospace;
+        font-size: 1.5rem;
+        letter-spacing: 0.5rem;
+        text-align: center;
+        background: #f8f9fa;
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="checkout-container">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7">
+                <div class="checkout-form">
+                    <h2 class="mb-4">Checkout</h2>
+                    
+                    <div class="mb-4">
+                        <h4 class="mb-3">Order Type</h4>
+                        <div class="row">
+                            <div class="col-4">
+                                <div class="order-type-btn active" data-type="dine_in">
+                                    <i class="fas fa-utensils"></i>
+                                    <p class="mb-0">Dine In</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="order-type-btn" data-type="takeaway">
+                                    <i class="fas fa-takeaway-box"></i>
+                                    <p class="mb-0">Takeaway</p>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="order-type-btn" data-type="delivery">
+                                    <i class="fas fa-truck"></i>
+                                    <p class="mb-0">Delivery</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4" id="tableNumberField">
+                        <label class="form-label">Table Number</label>
+                        <input type="text" class="form-control" id="tableNumber" placeholder="Enter your table number">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label">Special Instructions</label>
+                        <textarea class="form-control" id="specialInstructions" rows="3" placeholder="Any special requests or instructions"></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h4 class="mb-3">Payment Method</h4>
+                        <div class="d-flex gap-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="razorpay" checked>
+                                <label class="form-check-label" for="razorpay">
+                                    <i class="fas fa-credit-card me-1"></i> Online Payment
+                                </label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="paymentMethod" id="payAtCounter">
+                                <label class="form-check-label" for="payAtCounter">
+                                    <i class="fas fa-money-bill-wave me-1"></i> Pay at Counter
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button class="btn btn-primary btn-lg" id="placeOrderBtn">
+                            <i class="fas fa-lock me-2"></i>Place Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-5">
+                <div class="order-summary">
+                    <h4 class="mb-4">Order Summary</h4>
+                    
+                    <div class="restaurant-info mb-4">
+                        <h5>{{ restaurant.name }}</h5>
+                        <p class="mb-1 text-muted">{{ restaurant.location }}</p>
+                    </div>
+                    
+                    <div id="orderItemsList">
+                        <!-- Order items will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-3 total-row">
+                        <div>Total Amount:</div>
+                        <div>₹<span id="orderTotal">0.00</span></div>
+                    </div>
+                </div>
+                
+                <div class="order-summary mt-4">
+                    <h5 class="mb-3"><i class="fas fa-shield-alt me-2"></i>Secure Payment</h5>
+                    <p class="mb-2">All transactions are secure and encrypted</p>
+                    <div class="d-flex gap-2">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v5/icons/visa.svg" width="40" alt="Visa">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v5/icons/mastercard.svg" width="40" alt="Mastercard">
+                        <img src="https://cdn.jsdelivr.net/npm/simple-icons@v5/icons/amex.svg" width="40" alt="American Express">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Success Modal -->
+<div class="modal fade" id="paymentSuccessModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Order Placed Successfully</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center">
+                <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                <h4>Thank You for Your Order!</h4>
+                <p>Your order has been placed successfully.</p>
+                <div id="paymentCodeSection" class="d-none">
+                    <p>Please show this code at the counter to complete your payment:</p>
+                    <div class="payment-code" id="paymentCodeDisplay"></div>
+                    <p>Or scan this QR code:</p>
+                    <img id="paymentQrCode" src="" alt="Payment QR Code" class="img-fluid mb-3">
+                </div>
+                <p>Order ID: <strong id="orderIdDisplay"></strong></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continue Browsing</button>
+                <a href="{{ url_for('food.my_orders') }}" class="btn btn-primary">View My Orders</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Get CSRF token from meta tag
+    const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+    
+    // Get cart data from session storage
+    const cart = JSON.parse(sessionStorage.getItem('foodCart') || '[]');
+    const restaurantId = {{ restaurant.id }};
+    let orderType = 'dine_in';
+    
+    // Populate order summary
+    const orderItemsList = document.getElementById('orderItemsList');
+    const orderTotal = document.getElementById('orderTotal');
+    let total = 0;
+    
+    if (cart.length === 0) {
+        orderItemsList.innerHTML = `
+            <div class="text-center py-4">
+                <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                <p class="text-muted">Your cart is empty</p>
+                <a href="{{ url_for('food.menu', restaurant_id=restaurant.id) }}" class="btn btn-primary">
+                    <i class="fas fa-utensils me-2"></i>Back to Menu
+                </a>
+            </div>
+        `;
+        document.getElementById('placeOrderBtn').disabled = true;
+        return;
+    }
+    
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        const orderItem = document.createElement('div');
+        orderItem.className = 'order-item';
+        orderItem.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h6 class="mb-1">${item.name}</h6>
+                    <p class="mb-0 text-muted">₹${item.price.toFixed(2)} each</p>
+                </div>
+                <div class="text-end">
+                    <div class="fw-bold">₹${itemTotal.toFixed(2)}</div>
+                    <small class="text-muted">Qty: ${item.quantity}</small>
+                </div>
+            </div>
+        `;
+        
+        orderItemsList.appendChild(orderItem);
+    });
+    
+    orderTotal.textContent = total.toFixed(2);
+    
+    // Order type selection
+    const orderTypeButtons = document.querySelectorAll('.order-type-btn');
+    orderTypeButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            orderTypeButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            orderType = this.dataset.type;
+            
+            // Show/hide table number field based on order type
+            document.getElementById('tableNumberField').style.display = 
+                orderType === 'dine_in' ? 'block' : 'none';
+        });
+    });
+    
+    // Place order button
+    document.getElementById('placeOrderBtn').addEventListener('click', function() {
+        const specialInstructions = document.getElementById('specialInstructions').value;
+        const tableNumber = document.getElementById('tableNumber').value;
+        const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').id;
+        
+        // Add table number to special instructions if dining in
+        let finalInstructions = specialInstructions;
+        if (orderType === 'dine_in' && tableNumber) {
+            finalInstructions = `Table #${tableNumber}. ${specialInstructions}`;
+        }
+        
+        // Prepare order data
+        const orderData = {
+            cart: cart,
+            order_type: orderType,
+            special_instructions: finalInstructions,
+            payment_method: paymentMethod
+        };
+        
+        // Disable button and show loading state
+        this.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...';
+        this.disabled = true;
+        
+        // Send order to server
+        fetch("{{ url_for('food.place_order', restaurant_id=restaurant.id) }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify(orderData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                if (data.payment_method === 'razorpay') {
+                    // Handle Razorpay payment
+                    const options = {
+                        key: data.key,
+                        amount: data.amount,
+                        currency: data.currency,
+                        name: 'SplashWave Water Park',
+                        description: 'Food Order',
+                        order_id: data.razorpay_order_id,
+                        handler: function(response) {
+                            // Verify payment
+                            verifyPayment(data.order_id, response.razorpay_payment_id, response.razorpay_signature);
+                        },
+                        prefill: {
+                            // You can prefill customer details if available
+                        },
+                        theme: {
+                            color: '#0d6efd'
+                        }
+                    };
+                    
+                    const rzp = new Razorpay(options);
+                    rzp.open();
+                } else {
+                    // For pay at counter, show success with payment code
+                    showPaymentSuccess(data.order_id, data.payment_code, data.qr_code);
+                }
+            } else {
+                alert('Error: ' + data.message);
+                this.innerHTML = '<i class="fas fa-lock me-2"></i>Place Order';
+                this.disabled = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred while placing your order. Please try again.');
+            this.innerHTML = '<i class="fas fa-lock me-2"></i>Place Order';
+            this.disabled = false;
+        });
+    });
+    
+    // Function to verify payment
+    function verifyPayment(orderId, paymentId, signature) {
+        fetch("{{ url_for('food.confirm_order') }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify({
+                order_id: orderId,
+                payment_id: paymentId,
+                signature: signature
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showPaymentSuccess(orderId);
+            } else {
+                alert('Payment verification failed: ' + data.message);
+                document.getElementById('placeOrderBtn').innerHTML = '<i class="fas fa-lock me-2"></i>Place Order';
+                document.getElementById('placeOrderBtn').disabled = false;
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred during payment verification. Please contact support.');
+            document.getElementById('placeOrderBtn').innerHTML = '<i class="fas fa-lock me-2"></i>Place Order';
+            document.getElementById('placeOrderBtn').disabled = false;
+        });
+    }
+    
+    // Function to show payment success
+    function showPaymentSuccess(orderId, paymentCode = null, qrCode = null) {
+        document.getElementById('orderIdDisplay').textContent = orderId;
+        
+        if (paymentCode) {
+            document.getElementById('paymentCodeSection').classList.remove('d-none');
+            document.getElementById('paymentCodeDisplay').textContent = paymentCode;
+            
+            if (qrCode) {
+                document.getElementById('paymentQrCode').src = qrCode;
+            }
+        }
+        
+        // Show success modal
+        const successModal = new bootstrap.Modal(document.getElementById('paymentSuccessModal'));
+        successModal.show();
+        
+        // Clear cart
+        sessionStorage.removeItem('foodCart');
+    }
+});
+</script>
+{% endblock %}

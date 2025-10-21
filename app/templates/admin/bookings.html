@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Bookings - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Manage Bookings</h1>
+        <a href="{{ url_for('admin.dashboard') }}" class="btn btn-outline-primary">Back to Dashboard</a>
+    </div>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>User</th>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Booked On</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.booking_reference }}</td>
+                            <td>{{ booking.user.name }}<br><small>{{ booking.user.email }}</small></td>
+                            <td>{{ booking.visit_date.strftime('%d-%m-%Y') }}</td>
+                            <td class="text-capitalize">{{ booking.ticket_type }}</td>
+                            <td>{{ booking.quantity }}</td>
+                            <td>₹{{ booking.total_amount }}</td>
+                            <td>
+                                <span class="badge bg-{% if booking.status == 'confirmed' %}success{% else %}warning{% endif %}">
+                                    {{ booking.status }}
+                                </span>
+                            </td>
+                            <td>{{ booking.date_created.strftime('%d-%m-%Y %H:%M') }}</td>
+                            <td>
+                                <button class="btn btn-sm btn-info">View</button>
+                                <button class="btn btn-sm btn-warning">Edit</button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

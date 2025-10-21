@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block title %}Safety Guidelines - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">Safety Guidelines</h1>
+    <p class="lead text-center mb-5">Your safety is our top priority at SplashWave Water Park</p>
+    
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center">
+                            <i class="fas fa-life-ring fa-3x text-primary"></i>
+                        </div>
+                        <div class="col-md-10">
+                            <h3>Lifeguards & Safety Personnel</h3>
+                            <p>Our team of certified lifeguards is stationed throughout the park, trained in water rescue, CPR, and first aid. All lifeguards undergo rigorous training and regular drills to ensure they're prepared for any situation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center">
+                            <i class="fas fa-swimming-pool fa-3x text-primary"></i>
+                        </div>
+                        <div class="col-md-10">
+                            <h3>Ride Safety Requirements</h3>
+                            <p>Each attraction has specific safety requirements based on height, weight, and swimming ability. Please observe all posted restrictions and instructions from our staff.</p>
+                            
+                            <div class="row mt-4">
+                                <div class="col-md-6">
+                                    <h5>Height Requirements</h5>
+                                    <ul>
+                                        <li>Thrill Slides: Minimum 48" (122 cm)</li>
+                                        <li>Family Rides: Minimum 42" (107 cm) or with adult</li>
+                                        <li>Kids Zone: No height requirement</li>
+                                        <li>Wave Pool: Non-swivers under 48" must wear life jacket</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <h5>General Rules</h5>
+                                    <ul>
+                                        <li>No running on deck areas</li>
+                                        <li>Follow all posted instructions</li>
+                                        <li>Obey lifeguard instructions at all times</li>
+                                        <li>No diving in any pool areas</li>
+                                        <li>Children under 12 must be supervised by an adult</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center">
+                            <i class="fas fa-first-aid fa-3x text-primary"></i>
+                        </div>
+                        <div class="col-md-10">
+                            <h3>First Aid & Medical Services</h3>
+                            <p>We have a fully equipped first aid station staffed by certified medical professionals. If you need assistance, please alert any staff member or lifeguard, and they will summon help immediately.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center">
+                            <i class="fas fa-vest fa-3x text-primary"></i>
+                        </div>
+                        <div class="col-md-10">
+                            <h3>Life Jackets & Safety Equipment</h3>
+                            <p>Complimentary life jackets are available at multiple locations throughout the park. We strongly recommend weak swimmers and children wear life jackets in all water areas.</p>
+                            <div class="alert alert-info mt-3">
+                                <strong>Note:</strong> Personal flotation devices must be Coast Guard approved. Inflatable toys and water wings are not permitted.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-md-2 text-center">
+                            <i class="fas fa-exclamation-triangle fa-3x text-primary"></i>
+                        </div>
+                        <div class="col-md-10">
+                            <h3>Weather Policy</h3>
+                            <p>For your safety, certain attractions may close during inclement weather, particularly lightning storms. We monitor weather conditions continuously and will make announcements regarding ride closures and reopenings.</p>
+                            <p>If the park must close due to severe weather, we will issue rain checks or refunds according to our weather policy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto">
+            <div class="bg-light p-5 rounded text-center">
+                <h2 class="mb-3">Lost & Found</h2>
+                <p class="mb-4">If you've lost an item during your visit, please check with our Lost & Found department at the main entrance. Items are held for 30 days.</p>
+                <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Report Lost Item</a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center">
+        <h2 class="mb-4">Emergency Procedures</h2>
+        <p class="mb-4">In case of emergency, please remain calm and follow instructions from park staff. Emergency evacuation routes are posted throughout the park.</p>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0">
+                    <div class="card-body">
+                        <i class="fas fa-bell fa-2x text-warning mb-3"></i>
+                        <h5>Emergency Alerts</h5>
+                        <p>Listen for announcements over the park's PA system for instructions during emergencies.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0">
+                    <div class="card-body">
+                        <i class="fas fa-map-marked-alt fa-2x text-info mb-3"></i>
+                        <h5>Meeting Points</h5>
+                        <p>Designated emergency meeting points are located throughout the park and marked with signs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 border-0">
+                    <div class="card-body">
+                        <i class="fas fa-first-aid fa-2x text-danger mb-3"></i>
+                        <h5>First Aid Locations</h5>
+                        <p>First aid stations are located near the main entrance and in the central plaza area.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

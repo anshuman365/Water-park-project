@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Food Packages - SplashWave{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">Food & Drink Packages</h1>
+    
+    <div class="row">
+        {% for key, package in packages.items() %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 package-card">
+                <div class="card-header bg-primary text-white text-center">
+                    <h4 class="my-2">{{ package.name }}</h4>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <div class="text-center mb-3">
+                        <h3 class="text-primary">₹{{ package.price }}</h3>
+                        <p class="text-muted">{{ package.description }}</p>
+                    </div>
+                    
+                    <ul class="list-group list-group-flush mb-3">
+                        {% for detail in package.details.split(', ') %}
+                        <li class="list-group-item"><i class="fas fa-check text-success me-2"></i>{{ detail }}</li>
+                        {% endfor %}
+                    </ul>
+                    
+                    {% if package.discount > 0 %}
+                    <div class="alert alert-success mt-auto">
+                        <i class="fas fa-tag me-2"></i>
+                        <strong>{{ package.discount }}%</strong> additional discount when you have a reservation!
+                    </div>
+                    {% endif %}
+                    
+                    <button class="btn btn-primary mt-auto package-select-btn" data-package-type="{{ key }}">
+                        Select Package
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Package Selection Modal -->
+<div class="modal fade" id="packageModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="packageModalLabel">Order Food Package</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="packageOrderForm">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <input type="hidden" id="packageType" name="package_type">
+                    
+                    <div class="mb-3">
+                        <label for="visitDate" class="form-label">Visit Date</label>
+                        <input type="date" class="form-control" id="visitDate" name="visit_date" 
+                               min="{{ today }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="quantity" class="form-label">Quantity</label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" 
+                               min="1" value="1" required>
+                    </div>
+                    
+                    <div id="packageDetails" class="alert alert-info">
+                        <!-- Package details will be inserted here -->
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmPackageOrder">Confirm Order</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('visitDate').min = today;
+    
+    const packageModal = new bootstrap.Modal(document.getElementById('packageModal'));
+    const packages = {{ packages|tojson }};
+    
+    // Handle package selection
+    document.querySelectorAll('.package-select-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            const packageType = this.dataset.packageType;
+            const package = packages[packageType];
+            
+            document.getElementById('packageType').value = packageType;
+            document.getElementById('packageDetails').innerHTML = `
+                <h6>${package.name} - ₹${package.price}</h6>
+                <p class="mb-1">${package.description}</p>
+                <small>${package.details}</small>
+                ${package.discount > 0 ? 
+                    `<div class="mt-2"><i class="fas fa-tag me-1"></i>${package.discount}% extra discount with reservation</div>` : ''}
+            `;
+            
+            packageModal.show();
+        });
+    });
+    
+    // Handle package order confirmation
+    document.getElementById('confirmPackageOrder').addEventListener('click', function() {
+        const formData = {
+            package_type: document.getElementById('packageType').value,
+            quantity: document.getElementById('quantity').value,
+            visit_date: document.getElementById('visitDate').value
+        };
+        
+        fetch("{{ url_for('food.order_food_package') }}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            body: JSON.stringify(formData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                packageModal.hide();
+                // Handle payment process
+                if (data.razorpay_order_id) {
+                    handleRazorpayPayment(data);
+                } else {
+                    window.location.href = "{{ url_for('food.my_orders') }}";
+                }
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('An error occurred. Please try again.');
+        });
+    });
+});
+</script>
+{% endblock %}

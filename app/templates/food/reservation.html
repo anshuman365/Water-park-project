@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Reserve Table - {{ restaurant.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Reserve Table at {{ restaurant.name }}</h3>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('food.reserve_table', restaurant_id=restaurant.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="reservation_date" class="form-label">Date</label>
+                                <input type="date" class="form-control" id="reservation_date" name="reservation_date" 
+                                       min="{{ today }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="reservation_time" class="form-label">Time</label>
+                                <select class="form-select" id="reservation_time" name="reservation_time" required>
+                                    <option value="">Select Time</option>
+                                    {% for time in available_time_slots %}
+                                    <option value="{{ time.strftime('%H:%M') }}">{{ time.strftime('%I:%M %p') }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="party_size" class="form-label">Number of Guests</label>
+                                <input type="number" class="form-control" id="party_size" name="party_size" 
+                                       min="1" max="10" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="table_type" class="form-label">Table Type</label>
+                                <select class="form-select" id="table_type" name="table_type">
+                                    <option value="normal">Normal Table (No extra charge)</option>
+                                    <option value="vip">VIP Table (+₹100 extra charge)</option>
+                                </select>
+                                <small class="form-text text-muted">VIP tables offer premium seating and service</small>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="special_requests" class="form-label">Special Requests</label>
+                            <textarea class="form-control" id="special_requests" name="special_requests" 
+                                      rows="3" placeholder="Any special requirements or preferences"></textarea>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Discount Alert!</strong> Order food on the same day as your reservation to get 18% off on all food items!
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Reserve Table</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.getElementById('reservation_date').min = today;
+    
+    // Update available times based on selected date
+    document.getElementById('reservation_date').addEventListener('change', function() {
+        // In a real implementation, you might want to fetch available times for the selected date
+        console.log('Date changed to:', this.value);
+    });
+});
+</script>
+{% endblock %}

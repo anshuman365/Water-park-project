@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+
+{% block title %}Careers - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">Careers at SplashWave</h1>
+    <p class="lead text-center mb-5">Join our team and make a splash in your career!</p>
+    
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Why Work at SplashWave?</h2>
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="me-4">
+                                    <i class="fas fa-users fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5>Fun Work Environment</h5>
+                                    <p class="text-muted">Work in a vibrant, exciting atmosphere where no two days are the same.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="me-4">
+                                    <i class="fas fa-graduation-cap fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5>Training & Development</h5>
+                                    <p class="text-muted">Comprehensive training programs and opportunities for career growth.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="me-4">
+                                    <i class="fas fa-umbrella-beach fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5>Park Perks</h5>
+                                    <p class="text-muted">Enjoy free park entry, discounts, and other exclusive employee benefits.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <div class="d-flex">
+                                <div class="me-4">
+                                    <i class="fas fa-hand-holding-heart fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5>Make a Difference</h5>
+                                    <p class="text-muted">Create unforgettable memories for our guests and their families.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 class="text-center mb-4">Current Openings</h2>
+            
+            <div class="accordion mb-5" id="jobsAccordion">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#lifeguard">
+                            Lifeguard
+                        </button>
+                    </h2>
+                    <div id="lifeguard" class="accordion-collapse collapse show" data-bs-parent="#jobsAccordion">
+                        <div class="accordion-body">
+                            <h5>Job Description</h5>
+                            <p>Ensure guest safety by monitoring water attractions, enforcing safety rules, and performing rescues when necessary. Lifeguards must be certified in CPR, First Aid, and water rescue techniques.</p>
+                            
+                            <h5>Requirements</h5>
+                            <ul>
+                                <li>Valid lifeguard certification (training provided for qualified candidates)</li>
+                                <li>Strong swimming skills</li>
+                                <li>Excellent observation and communication skills</li>
+                                <li>Ability to remain calm under pressure</li>
+                                <li>Minimum age: 16 years</li>
+                            </ul>
+                            
+                            <h5>Schedule</h5>
+                            <p>Full-time and part-time positions available. Weekend and holiday availability required.</p>
+                            
+                            <a href="{{ url_for('main.contact') }}?subject=Lifeguard%20Application" class="btn btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#foodService">
+                            Food Service Associate
+                        </button>
+                    </h2>
+                    <div id="foodService" class="accordion-collapse collapse" data-bs-parent="#jobsAccordion">
+                        <div class="accordion-body">
+                            <h5>Job Description</h5>
+                            <p>Prepare and serve food and beverages to park guests in a fast-paced environment. Maintain cleanliness of food service areas and provide excellent customer service.</p>
+                            
+                            <h5>Requirements</h5>
+                            <ul>
+                                <li>Previous food service experience preferred</li>
+                                <li>Knowledge of food safety regulations</li>
+                                <li>Friendly and outgoing personality</li>
+                                <li>Ability to work in a team environment</li>
+                                <li>Minimum age: 16 years</li>
+                            </ul>
+                            
+                            <h5>Schedule</h5>
+                            <p>Full-time and part-time positions available. Weekend and holiday availability required.</p>
+                            
+                            <a href="{{ url_for('main.contact') }}?subject=Food%20Service%20Application" class="btn btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rideOperator">
+                            Ride Operator
+                        </button>
+                    </h2>
+                    <div id="rideOperator" class="accordion-collapse collapse" data-bs-parent="#jobsAccordion">
+                        <div class="accordion-body">
+                            <h5>Job Description</h5>
+                            <p>Operate water park attractions, ensure guest safety, provide instructions to riders, and perform routine safety checks of equipment.</p>
+                            
+                            <h5>Requirements</h5>
+                            <ul>
+                                <li>Strong attention to detail</li>
+                                <li>Excellent communication skills</li>
+                                <li>Ability to follow procedures precisely</li>
+                                <li>Comfortable working at heights and around water</li>
+                                <li>Minimum age: 18 years</li>
+                            </ul>
+                            
+                            <h5>Schedule</h5>
+                            <p>Full-time and part-time positions available. Weekend and holiday availability required.</p>
+                            
+                            <a href="{{ url_for('main.contact') }}?subject=Ride%20Operator%20Application" class="btn btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#guestServices">
+                            Guest Services Representative
+                        </button>
+                    </h2>
+                    <div id="guestServices" class="accordion-collapse collapse" data-bs-parent="#jobsAccordion">
+                        <div class="accordion-body">
+                            <h5>Job Description</h5>
+                            <p>Assist guests with ticket purchases, season passes, locker rentals, and general inquiries. Provide exceptional customer service and resolve guest concerns.</p>
+                            
+                            <h5>Requirements</h5>
+                            <ul>
+                                <li>Excellent customer service skills</li>
+                                <li>Strong problem-solving abilities</li>
+                                <li>Cash handling experience</li>
+                                <li>Ability to work in a fast-paced environment</li>
+                                <li>Minimum age: 18 years</li>
+                            </ul>
+                            
+                            <h5>Schedule</h5>
+                            <p>Full-time and part-time positions available. Weekend and holiday availability required.</p>
+                            
+                            <a href="{{ url_for('main.contact') }}?subject=Guest%20Services%20Application" class="btn btn-primary">Apply Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">How to Apply</h2>
+                    <p>To apply for any of our open positions, please send your resume and cover letter to <a href="mailto:careers@splashwave.com">careers@splashwave.com</a> or use the contact form below. Be sure to specify the position you're applying for in your subject line.</p>
+                    
+                    <p>You can also apply in person at our administrative office during business hours (Monday-Friday, 9am-5pm).</p>
+                    
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('main.contact') }}?subject=Job%20Application" class="btn btn-primary btn-lg">Contact Us to Apply</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

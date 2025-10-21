@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">Photo Gallery</h1>
+    <p class="lead text-center mb-5">Take a visual tour of SplashWave Water Park</p>
+    
+    <ul class="nav nav-pills justify-content-center mb-5" id="galleryTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="all-tab" data-bs-toggle="pill" data-bs-target="#all" type="button" role="tab">All Photos</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="rides-tab" data-bs-toggle="pill" data-bs-target="#rides" type="button" role="tab">Rides & Attractions</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="events-tab" data-bs-toggle="pill" data-bs-target="#events" type="button" role="tab">Events</button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="food-tab" data-bs-toggle="pill" data-bs-target="#food" type="button" role="tab">Food & Dining</button>
+        </li>
+    </ul>
+    
+    <div class="tab-content" id="galleryTabsContent">
+        <div class="tab-pane fade show active" id="all" role="tabpanel">
+            <div class="row g-3">
+                {% for i in range(1, 13) %}
+                <div class="col-md-4 col-lg-3">
+                    <div class="gallery-item">
+                        <img src="{{ url_for('static', filename='images/gallery/gallery-' ~ i ~ '.jpg') }}" class="img-fluid rounded" alt="Gallery Image {{ i }}">
+                        <div class="gallery-overlay rounded">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#galleryModal" data-image="{{ url_for('static', filename='images/gallery/gallery-' ~ i ~ '.jpg') }}">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="tab-pane fade" id="rides" role="tabpanel">
+            <div class="row g-3">
+                {% for i in range(1, 5) %}
+                <div class="col-md-4 col-lg-3">
+                    <div class="gallery-item">
+                        <img src="{{ url_for('static', filename='images/gallery/ride-' ~ i ~ '.jpg') }}" class="img-fluid rounded" alt="Ride Image {{ i }}">
+                        <div class="gallery-overlay rounded">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#galleryModal" data-image="{{ url_for('static', filename='images/gallery/ride-' ~ i ~ '.jpg') }}">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="tab-pane fade" id="events" role="tabpanel">
+            <div class="row g-3">
+                {% for i in range(1, 5) %}
+                <div class="col-md-4 col-lg-3">
+                    <div class="gallery-item">
+                        <img src="{{ url_for('static', filename='images/gallery/event-' ~ i ~ '.jpg') }}" class="img-fluid rounded" alt="Event Image {{ i }}">
+                        <div class="gallery-overlay rounded">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#galleryModal" data-image="{{ url_for('static', filename='images/gallery/event-' ~ i ~ '.jpg') }}">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+        <div class="tab-pane fade" id="food" role="tabpanel">
+            <div class="row g-3">
+                {% for i in range(1, 5) %}
+                <div class="col-md-4 col-lg-3">
+                    <div class="gallery-item">
+                        <img src="{{ url_for('static', filename='images/gallery/food-' ~ i ~ '.jpg') }}" class="img-fluid rounded" alt="Food Image {{ i }}">
+                        <div class="gallery-overlay rounded">
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#galleryModal" data-image="{{ url_for('static', filename='images/gallery/food-' ~ i ~ '.jpg') }}">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-5">
+        <h2 class="mb-4">Virtual Tour</h2>
+        <p class="mb-4">Can't visit in person? Take our virtual tour to explore the park from anywhere!</p>
+        <div class="ratio ratio-16x9 mb-4">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Virtual Tour" allowfullscreen></iframe>
+        </div>
+        <a href="#" class="btn btn-primary">Start Virtual Tour</a>
+    </div>
+</div>
+
+<!-- Gallery Modal -->
+<div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img src="" id="galleryModalImage" class="img-fluid" alt="">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+.gallery-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const galleryModal = document.getElementById('galleryModal');
+    const modalImage = document.getElementById('galleryModalImage');
+    
+    galleryModal.addEventListener('show.bs.modal', function(event) {
+        const button = event.relatedTarget;
+        const imageUrl = button.getAttribute('data-image');
+        modalImage.src = imageUrl;
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}Plan Your Visit - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">Plan Your Visit</h1>
+    <p class="lead text-center mb-5">Everything you need to know before visiting SplashWave Water Park</p>
+    
+    <div class="row mb-5">
+        <div class="col-lg-10 mx-auto">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Park Hours</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Regular Season (April - October)</h4>
+                            <table class="table">
+                                <tr>
+                                    <th>Monday - Friday</th>
+                                    <td>10:00 AM - 6:00 PM</td>
+                                </tr>
+                                <tr>
+                                    <th>Saturday - Sunday</th>
+                                    <td>9:00 AM - 7:00 PM</td>
+                                </tr>
+                                <tr>
+                                    <th>Public Holidays</th>
+                                    <td>9:00 AM - 8:00 PM</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <h4>Off-Season (November - March)</h4>
+                            <table class="table">
+                                <tr>
+                                    <th>Saturday - Sunday</th>
+                                    <td>10:00 AM - 5:00 PM</td>
+                                </tr>
+                                <tr>
+                                    <th>Weekdays</th>
+                                    <td>Closed</td>
+                                </tr>
+                            </table>
+                            <div class="alert alert-info">
+                                <small>Please check our website or call ahead during off-season as hours may vary.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Directions & Location</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Address</h4>
+                            <p>SplashWave Water Park<br>
+                            123 Water Park Road<br>
+                            Fun City, FC 123456<br>
+                            India</p>
+                            
+                            <h4 class="mt-4">By Car</h4>
+                            <p>From downtown Fun City, take Highway 7 east for approximately 15km. Take exit 23 for Water Park Road and follow signs to the park entrance.</p>
+                            
+                            <h4 class="mt-4">Parking</h4>
+                            <ul>
+                                <li>General Parking: ₹200 per day</li>
+                                <li>Preferred Parking: ₹400 per day (closer to entrance)</li>
+                                <li>Bus/RV Parking: ₹800 per day</li>
+                                <li>Members: Free general parking</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="bg-light p-3 rounded">
+                                <div id="map" style="height: 400px; width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">What to Bring</h2>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Recommended Items</h5>
+                            <ul>
+                                <li>Swimwear (appropriate attire required)</li>
+                                <li>Sun protection (sunscreen, hat, sunglasses)</li>
+                                <li>Towels</li>
+                                <li>Change of clothes</li>
+                                <li>Water shoes or sandals</li>
+                                <li>Waterproof phone case</li>
+                                <li>Cash and/or credit cards</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Prohibited Items</h5>
+                            <ul>
+                                <li>Outside food and beverages (except water)</li>
+                                <li>Glass containers</li>
+                                <li>Alcohol</li>
+                                <li>Weapons of any kind</li>
+                                <li>Drones</li>
+                                <li>Professional photography equipment</li>
+                                <li>Pets (except service animals)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5">
+                    <h2 class="text-center mb-4">Amenities & Services</h2>
+                    <div class="row">
+                        <div class="col-md-4 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-lock fa-2x text-primary mb-3"></i>
+                                <h5>Lockers</h5>
+                                <p>Rent lockers in various sizes to keep your belongings safe. Prices start at ₹200 per day.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-tshirt fa-2x text-primary mb-3"></i>
+                                <h5>Changing Rooms</h5>
+                                <p>Spacious changing rooms with showers are available near the entrance.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-wheelchair fa-2x text-primary mb-3"></i>
+                                <h5>Accessibility</h5>
+                                <p>Wheelchair accessible routes, restrooms, and changing facilities available throughout the park.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-baby fa-2x text-primary mb-3"></i>
+                                <h5>Baby Care</h5>
+                                <p>Nursing stations and baby changing facilities available in multiple locations.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-first-aid fa-2x text-primary mb-3"></i>
+                                <h5>First Aid</h5>
+                                <p>Fully equipped first aid stations staffed by certified professionals.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-4">
+                            <div class="text-center">
+                                <i class="fas fa-store fa-2x text-primary mb-3"></i>
+                                <h5>Retail Shops</h5>
+                                <p>Purchase souvenirs, sunscreen, swimwear, and other essentials at our retail shops.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center">
+        <div class="bg-light p-5 rounded">
+            <h2 class="mb-3">Ready to Visit?</h2>
+            <p class="mb-4">Book your tickets online to skip the lines and get the best prices!</p>
+            <a href="{{ url_for('booking.tickets') }}" class="btn btn-primary btn-lg">Book Tickets Now</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function initMap() {
+    // This is a placeholder for Google Maps integration
+    // In a real implementation, you would use the Google Maps API
+    const mapElement = document.getElementById('map');
+    mapElement.innerHTML = '<div class="text-center p-5"><i class="fas fa-map-marker-alt fa-3x text-primary mb-3"></i><p>Interactive map would be displayed here with Google Maps API</p></div>';
+}
+
+document.addEventListener('DOMContentLoaded', initMap);
+</script>
+{% endblock %}

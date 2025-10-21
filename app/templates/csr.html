@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Corporate Social Responsibility - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <h1 class="text-center mb-4">Corporate Social Responsibility</h1>
+            <p class="lead text-center mb-5">Making a positive impact on our community and environment</p>
+            
+            <div class="row mb-5">
+                <div class="col-md-6">
+                    <img src="{{ url_for('static', filename='images/csr.jpg') }}" alt="CSR Initiatives" class="img-fluid rounded shadow">
+                </div>
+                <div class="col-md-6">
+                    <h2 class="mb-3">Our Commitment</h2>
+                    <p>At SplashWave, we believe in giving back to the community and protecting our environment. Our CSR initiatives focus on water conservation, community engagement, and environmental sustainability.</p>
+                    <p>We're committed to operating responsibly and making a positive impact on the world around us.</p>
+                </div>
+            </div>
+            
+            <div class="row mb-5">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="bg-primary text-white rounded-circle p-4 mx-auto mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-tint fa-2x"></i>
+                    </div>
+                    <h4>Water Conservation</h4>
+                    <p>We've implemented advanced water recycling systems that save millions of gallons annually and use eco-friendly cleaning products.</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="bg-primary text-white rounded-circle p-4 mx-auto mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-hand-holding-heart fa-2x"></i>
+                    </div>
+                    <h4>Community Support</h4>
+                    <p>We provide free visits to underprivileged children, support local schools, and host charity events throughout the year.</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="bg-primary text-white rounded-circle p-4 mx-auto mb-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-leaf fa-2x"></i>
+                    </div>
+                    <h4>Environmental Protection</h4>
+                    <p>We use solar power for our facilities, have banned single-use plastics, and maintain green spaces around our park.</p>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mb-5">
+                <div class="card-body p-4">
+                    <h3 class="mb-3">Our CSR Achievements</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">✅ 95% water recycling rate</li>
+                                <li class="list-group-item">✅ 5,000+ underprivileged children hosted annually</li>
+                                <li class="list-group-item">✅ 100kW solar power installation</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">✅ Partnership with 10+ local charities</li>
+                                <li class="list-group-item">✅ Zero single-use plastic policy</li>
+                                <li class="list-group-item">✅ Certified Green Business since 2018</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <h3 class="mb-3">Get Involved</h3>
+                <p class="mb-4">Interested in partnering with us or learning more about our CSR initiatives?</p>
+                <a href="{{ url_for('main.contact') }}" class="btn btn-primary btn-lg">Contact Us</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

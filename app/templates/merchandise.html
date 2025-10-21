@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Merchandise - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-5">SplashWave Merchandise</h1>
+    
+    <div class="row mb-5">
+        <div class="col-lg-8 mx-auto text-center">
+            <p class="lead">Take home a piece of the SplashWave experience with our exclusive merchandise collection!</p>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/merch-tshirt.jpg') }}" class="card-img-top" alt="SplashWave T-Shirt">
+                <div class="card-body">
+                    <h5 class="card-title">SplashWave T-Shirt</h5>
+                    <p class="card-text">Comfortable cotton t-shirt with our vibrant SplashWave logo. Available in multiple sizes and colors.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">₹799</span>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/merch-cap.jpg') }}" class="card-img-top" alt="SplashWave Cap">
+                <div class="card-body">
+                    <h5 class="card-title">SplashWave Cap</h5>
+                    <p class="card-text">Stylish baseball cap with embroidered logo. Perfect for sunny days at the park or anywhere else.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">₹499</span>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/merch-towel.jpg') }}" class="card-img-top" alt="SplashWave Towel">
+                <div class="card-body">
+                    <h5 class="card-title">Beach Towel</h5>
+                    <p class="card-text">Large, absorbent beach towel featuring our colorful wave design. Perfect for the pool or beach.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">₹1,199</span>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/merch-waterbottle.jpg') }}" class="card-img-top" alt="SplashWave Water Bottle">
+                <div class="card-body">
+                    <h5 class="card-title">Water Bottle</h5>
+                    <p class="card-text">Insulated stainless steel water bottle that keeps drinks cold for hours. Eco-friendly and durable.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">₹899</span>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/merch-floater.jpg') }}" class="card-img-top" alt="SplashWave Floater">
+                <div class="card-body">
+                    <h5 class="card-title">Inflatable Floater</h5>
+                    <p class="card-text">Fun inflatable floater with our wave design. Perfect for lazy river rides or pool relaxation.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">₹1,499</span>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/merch-keychain.jpg') }}" class="card-img-top" alt="SplashWave Keychain">
+                <div class="card-body">
+                    <h5 class="card-title">Keychain Set</h5>
+                    <p class="card-text">Set of 3 colorful keychains featuring different SplashWave ride icons. A perfect souvenir.</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">₹299</span>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <h3 class="mb-3">Merchandise Store Information</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Store Locations</h5>
+                            <ul>
+                                <li>Main Entrance Store</li>
+                                <li>Wave Pool Kiosk</li>
+                                <li>Online Store (Delivery available)</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Shipping & Returns</h5>
+                            <ul>
+                                <li>Free shipping on orders over ₹2,000</li>
+                                <li>30-day return policy</li>
+                                <li>Gift wrapping available</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Questions about our merchandise? <a href="{{ url_for('main.contact') }}">Contact us</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

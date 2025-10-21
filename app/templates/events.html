@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Events - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="text-center mb-4">Events & Celebrations</h1>
+    <p class="lead text-center mb-5">Make your special occasions unforgettable at SplashWave</p>
+    
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/birthday-party.jpg') }}" class="card-img-top" alt="Birthday Parties">
+                <div class="card-body">
+                    <h3 class="card-title">Birthday Parties</h3>
+                    <p class="card-text">Celebrate your special day with a splash! Our birthday packages include:</p>
+                    <ul>
+                        <li>Private party area for 2 hours</li>
+                        <li>Special birthday decorations</li>
+                        <li>Dedicated party host</li>
+                        <li>Complimentary birthday cake</li>
+                        <li>Goodie bags for all guests</li>
+                        <li>All-day park access</li>
+                    </ul>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">Starting at ₹8,000</span>
+                        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/school-trip.jpg') }}" class="card-img-top" alt="School Trips">
+                <div class="card-body">
+                    <h3 class="card-title">School & College Trips</h3>
+                    <p class="card-text">Educational and fun day out for students. Our educational packages include:</p>
+                    <ul>
+                        <li>Special group pricing</li>
+                        <li>Educational water safety session</li>
+                        <li>Dedicated area for lunch</li>
+                        <li>Additional supervisors free of charge</li>
+                        <li>First aid support throughout the day</li>
+                        <li>Customizable itinerary</li>
+                    </ul>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">Special group rates</span>
+                        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Inquire</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row mb-5">
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/corporate-event.jpg') }}" class="card-img-top" alt="Corporate Events">
+                <div class="card-body">
+                    <h3 class="card-title">Corporate Events</h3>
+                    <p class="card-text">Team building and fun for your organization. Our corporate packages include:</p>
+                    <ul>
+                        <li>Private park rental options</li>
+                        <li>Customized team-building activities</li>
+                        <li>Catering options available</li>
+                        <li>Meeting facilities</li>
+                        <li>Dedicated event coordinator</li>
+                        <li>AV equipment and support</li>
+                    </ul>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">Custom pricing</span>
+                        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 border-0 shadow-sm">
+                <img src="{{ url_for('static', filename='images/wedding.jpg') }}" class="card-img-top" alt="Weddings">
+                <div class="card-body">
+                    <h3 class="card-title">Weddings & Receptions</h3>
+                    <p class="card-text">Celebrate your special day in a unique setting. Our wedding packages include:</p>
+                    <ul>
+                        <li>Exclusive venue rental</li>
+                        <li>Customized decor and setup</li>
+                        <li>Professional event planning</li>
+                        <li>Catering and bar services</li>
+                        <li>Dance floor and staging</li>
+                        <li>Photography locations throughout park</li>
+                    </ul>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h5 text-primary mb-0">Starting at ₹1,50,000</span>
+                        <a href="{{ url_for('main.contact') }}" class="btn btn-primary">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+<div class="card border-0 shadow-sm mb-5">
+  <div class="card-body p-5">
+    <h2 class="text-center mb-4">Upcoming Special Events</h2>
+    <div class="row">
+      {% for event in events[:6] %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100">
+          {% if event.image_url %}
+          <img src="{{ url_for('static', filename='images/news/' + event.image_url) }}" class="card-img-top" alt="{{ event.title }}">
+          {% endif %}
+          <div class="card-body">
+            <div class="d-flex align-items-center mb-3">
+              <div class="bg-primary text-white p-3 rounded text-center me-3">
+                <h5 class="mb-0">{{ event.event_date.strftime('%d') }}</h5>
+                <small>{{ event.event_date.strftime('%b') }}</small>
+              </div>
+              <h5 class="card-title mb-0">{{ event.title }}</h5>
+            </div>
+            <p class="card-text">{{ event.description }}</p>
+            <div class="text-muted small">
+              <i class="fas fa-clock me-1"></i> {{ event.start_time.strftime('%I:%M %p') }} - {{ event.end_time.strftime('%I:%M %p') }}
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="{{ url_for('main.news') }}" class="btn btn-primary">Explore More News & Announcements</a>
+    </div>
+  </div>
+</div>
+    
+    <div class="text-center">
+        <div class="bg-light p-5 rounded">
+            <h2 class="mb-3">Plan Your Event With Us</h2>
+            <p class="mb-4">Our event specialists are ready to help you create an unforgettable experience</p>
+            <a href="{{ url_for('main.contact') }}" class="btn btn-primary btn-lg">Contact Our Events Team</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

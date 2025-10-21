@@ -1,0 +1,101 @@
+<!-- edit_ride.html - updated with more categories -->
+{% extends "base.html" %}
+
+{% block title %}Edit Ride - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Edit Ride</h1>
+        <a href="{{ url_for('admin.manage_rides') }}" class="btn btn-outline-primary">Back to Rides</a>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Ride Name</label>
+                            <input type="text" class="form-control" id="name" name="name" value="{{ ride.name }}" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="4">{{ ride.description }}</textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="category" class="form-label">Category</label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="thrill" {% if ride.category == 'thrill' %}selected{% endif %}>Thrill Rides</option>
+                                <option value="family" {% if ride.category == 'family' %}selected{% endif %}>Family Fun</option>
+                                <option value="kids" {% if ride.category == 'kids' %}selected{% endif %}>Kids Zone</option>
+                                <option value="relaxation" {% if ride.category == 'relaxation' %}selected{% endif %}>Relaxation</option>
+                                <option value="wave_pool" {% if ride.category == 'wave_pool' %}selected{% endif %}>Wave Pools</option>
+                                <option value="lazy_river" {% if ride.category == 'lazy_river' %}selected{% endif %}>Lazy Rivers</option>
+                                <option value="water_play" {% if ride.category == 'water_play' %}selected{% endif %}>Water Play Areas</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="min_height" class="form-label">Minimum Height (cm)</label>
+                            <input type="number" class="form-control" id="min_height" name="min_height" value="{{ ride.min_height }}">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Ride Image</label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            {% if ride.image_url %}
+                                <div class="mt-2">
+                                    <img src="{{ url_for('static', filename='images/rides/' + ride.image_url) }}" alt="Current image" style="max-height: 200px;">
+                                    <p class="text-muted mt-1">Current image</p>
+                                </div>
+                            {% endif %}
+                            <div class="form-text">Allowed formats: JPG, PNG, GIF, WEBP. Max size: 5MB</div>
+                        </div>
+                        
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="is_active" name="is_active" {% if ride.is_active %}checked{% endif %}>
+                            <label class="form-check-label" for="is_active">
+                                Active (Visible on website)
+                            </label>
+                        </div>
+                        <!-- Add these fields to the form -->
+<div class="mb-3">
+    <label for="intensity" class="form-label">Intensity Level (1-5)</label>
+    <input type="number" class="form-control" id="intensity" name="intensity" min="1" max="5" value="{{ ride.intensity or 3 }}">
+</div>
+
+<div class="mb-3">
+    <label for="duration" class="form-label">Duration (minutes)</label>
+    <input type="number" class="form-control" id="duration" name="duration" value="{{ ride.duration }}">
+</div>
+
+<div class="mb-3">
+    <label for="min_riders" class="form-label">Minimum Riders</label>
+    <input type="number" class="form-control" id="min_riders" name="min_riders" value="{{ ride.min_riders or 1 }}">
+</div>
+
+<div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="is_new" name="is_new" {% if ride.is_new %}checked{% endif %}>
+    <label class="form-check-label" for="is_new">
+        Mark as New
+    </label>
+</div>
+
+<div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="is_popular" name="is_popular" {% if ride.is_popular %}checked{% endif %}>
+    <label class="form-check-label" for="is_popular">
+        Mark as Popular
+    </label>
+</div>
+                        <button type="submit" class="btn btn-primary">Update Ride</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

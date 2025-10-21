@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmation - SplashWave Water Park{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-5 text-center">
+                    <div class="text-success mb-4">
+                        <i class="fas fa-check-circle fa-5x"></i>
+                    </div>
+                    <h1 class="text-success mb-3">Booking Confirmed!</h1>
+                    <p class="lead mb-4">Thank you for your booking. Your visit to SplashWave Water Park is confirmed.</p>
+                    
+                    <div class="card border-primary mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h4 class="mb-0">Booking Details</h4>
+                        </div>
+                        <div class="card-body">
+                            <!-- Add this to your booking_confirmation.html -->
+<div class="row mb-3">
+    <div class="col-md-6">
+        <strong>Booking Reference:</strong>
+        <p class="h5 text-primary">{{ booking.booking_reference }}</p>
+    </div>
+    <div class="col-md-6">
+        <strong>Visit Date:</strong>
+        <p class="h5">{{ booking.visit_date.strftime('%d %B, %Y') }}</p>
+    </div>
+</div>
+
+<!-- Add QR code section -->
+<div class="row mb-4">
+    <div class="col-12 text-center">
+        <h5>Entry QR Code</h5>
+        <img src="data:image/png;base64,{{ qr_code_b64 }}" alt="Booking QR Code" class="img-fluid" style="max-width: 200px;">
+        <p class="text-muted mt-2">Scan this code at the entrance</p>
+    </div>
+</div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <strong>Ticket Type:</strong>
+                                    <p class="h5 text-capitalize">{{ booking.ticket_type }}</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>Quantity:</strong>
+                                    <p class="h5">{{ booking.quantity }} person(s)</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <strong>Total Amount:</strong>
+                                    <p class="h3 text-primary">₹{{ booking.total_amount }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <h5>What's Next?</h5>
+                        <ul class="text-start">
+                            <li>You will receive a confirmation email with your booking details</li>
+                            <li>Please bring a valid ID and this booking reference to the park</li>
+                            <li>Gates open at 9:00 AM - we recommend arriving early</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center mt-4">
+                        <a href="{{ url_for('main.index') }}" class="btn btn-primary me-md-2">
+                            <i class="fas fa-home me-1"></i> Back to Home
+                        </a>
+                        <button class="btn btn-outline-primary" onclick="window.print()">
+                            <i class="fas fa-print me-1"></i> Print Confirmation
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card border-0 shadow-sm mt-4">
+                <div class="card-body">
+                    <h4 class="mb-3">Preparing for Your Visit</h4>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>What to Bring</h5>
+                            <ul>
+                                <li>Swimwear and change of clothes</li>
+                                <li>Sun protection (sunscreen, hat)</li>
+                                <li>Towel</li>
+                                <li>Waterproof phone case</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>Park Information</h5>
+                            <ul>
+                                <li><strong>Address:</strong> Water Park Road, Fun City</li>
+                                <li><strong>Hours:</strong> 9:00 AM - 7:00 PM</li>
+                                <li><strong>Contact:</strong> +91 1234567890</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
